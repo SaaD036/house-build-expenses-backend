@@ -6,5 +6,10 @@
     "FETCH_HOUSE_DETAILS": {
         "path": "/house/{houseSlug}",
         "method": "GET"
+    },
+    "FETCH_CREATED_HOUSE_COUNT": {
+        "path": "/house/total-created-house",
+        "method": "GET"
     }
 }
+

@@ -17,6 +17,7 @@ export type HouseReducerStateType = {
     houseCount: number | null;
     house: HouseType | null;
     houseLastFetchTime: Date | null;
+    createdHouseCount: number | null;
 };
 
 export type ExpenseReducerStateType = {

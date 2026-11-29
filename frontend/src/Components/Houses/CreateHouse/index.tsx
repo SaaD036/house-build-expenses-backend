@@ -1,14 +1,17 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { connect } from 'react-redux';
 import { FormikHelpers } from 'formik';
 
 import CardContainer from '../../CardContainer';
+import CustomErrorMessage from '../../Custom/CustomErrorMessage';
 import ButtonSection from '../../Custom/CustomButton/ButtonSection';
 
 import Form from '../../Custom/Form';
 import FormTextInput from '../../Custom/Form/FormComponent/FormTextInput';
 import FormNumberInput from '../../Custom/Form/FormComponent/FormNumberInput';
 import FormRichTextEditor from '../../Custom/Form/FormComponent/FormRichTextEditor';
+
+import { fetchCreatedHouseCount } from '../../../Redux/actions/houseAction';
 
 import {
     CREATE_HOUSE_FORM_VALIDATOR,
@@ -17,23 +20,36 @@ import {
 } from './constants';
 
 import styles from './styles.module.css';
-import CustomErrorMessage from '../../Custom/CustomErrorMessage';
+import { ReducerStateType } from '../../../Redux/reducers';
 
 export interface CreateHouseProps {
-    isFormDisabled?: boolean;
-    onSubmit?: (values: CreateHouseFormValues) => void;
+    createdHouse?: number | null;
+    fetchCreatedHouseCount?: () => Promise<void>;
 }
 
-export const CreateHouse: React.FC<CreateHouseProps> = ({ isFormDisabled = true, onSubmit }) => {
+export const CreateHouse: React.FC<CreateHouseProps> = ({
+    createdHouse = null,
+    fetchCreatedHouseCount,
+}) => {
+    const hasReachedLimit = createdHouse !== null && createdHouse >= 2;
+
     const onSubmitCreateExpenseForm = async (
-        createExpenseFormData: any,
+        createExpenseFormData: CreateHouseFormValues,
         formikHelpers: FormikHelpers<object>
     ) => {};
+
+    useEffect(() => {
+        if (fetchCreatedHouseCount) {
+            fetchCreatedHouseCount();
+        }
+    }, [fetchCreatedHouseCount]);
 
     return (
         <div style={{ display: 'grid', gap: '25px' }}>
             <CardContainer title="Create House" />
-            <CustomErrorMessage errorMessage="You already have created two houses" />
+            {hasReachedLimit && (
+                <CustomErrorMessage errorMessage="You already have created two houses" />
+            )}
             <CardContainer>
                 <Form
                     initialValue={INITIAL_CREATE_HOUSE_VALUES}
@@ -78,7 +94,7 @@ export const CreateHouse: React.FC<CreateHouseProps> = ({ isFormDisabled = true,
                         </div>
                     </div>
                     <ButtonSection className={styles.buttonSection}>
-                        <button className="button" type="submit">
+                        <button className="button" type="submit" disabled={hasReachedLimit}>
                             SUBMIT
                         </button>
                     </ButtonSection>
@@ -88,7 +104,12 @@ export const CreateHouse: React.FC<CreateHouseProps> = ({ isFormDisabled = true,
     );
 };
 
-const mapStateToProps = (state: any) => ({});
-const mapDispatchToProps = {};
+const mapStateToProps = (state: ReducerStateType) => ({
+    createdHouseCount: state.house.createdHouseCount,
+});
+
+const mapDispatchToProps = {
+    fetchCreatedHouseCount,
+};
 
 export default connect(mapStateToProps, mapDispatchToProps)(CreateHouse);
