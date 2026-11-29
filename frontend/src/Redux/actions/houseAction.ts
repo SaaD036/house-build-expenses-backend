@@ -116,7 +116,7 @@ export const fetchCreatedHouseCount = () => async (dispatch: DispatchType) => {
             throw new ValidationError(message || 'Can not fetch created house count');
         }
 
-        const createdHouseCount = get(data, 'data.totalCreatedHouseCount', 0);
+        const createdHouseCount = get(data, 'totalCreatedHouseCount', 0);
 
         dispatch({
             type: FETCH_CREATED_HOUSE_COUNT,
