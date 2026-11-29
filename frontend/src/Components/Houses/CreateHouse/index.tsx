@@ -59,56 +59,55 @@ export const CreateHouse: React.FC<CreateHouseProps> = ({
                 <CustomErrorMessage errorMessage="You already have created two houses" />
             )}
             <CardContainer>
-                <div style={hasReachedLimit ? { pointerEvents: 'none' } : undefined}>
-                    <Form
-                        initialValue={INITIAL_CREATE_HOUSE_VALUES}
-                        validationObject={CREATE_HOUSE_FORM_VALIDATOR}
-                        onSubmit={onSubmitCreateExpenseForm}
-                    >
-                        <div className={styles.formRow}>
-                            <div className={styles.flex3}>
-                                <FormTextInput id="title" name="title" label="Title" />
-                            </div>
-                            <div className={styles.flex1}>
-                                <FormNumberInput id="floors" name="floors" label="Floors" min={1} />
-                            </div>
+                <Form
+                    disable={hasReachedLimit}
+                    initialValue={INITIAL_CREATE_HOUSE_VALUES}
+                    validationObject={CREATE_HOUSE_FORM_VALIDATOR}
+                    onSubmit={onSubmitCreateExpenseForm}
+                >
+                    <div className={styles.formRow}>
+                        <div className={styles.flex3}>
+                            <FormTextInput id="title" name="title" label="Title" />
                         </div>
-                        <div className={styles.formRow}>
-                            <FormRichTextEditor
-                                id="description"
-                                name="description"
-                                label="Description"
-                                placeholder="Enter description..."
-                                minHeight={150}
+                        <div className={styles.flex1}>
+                            <FormNumberInput id="floors" name="floors" label="Floors" min={1} />
+                        </div>
+                    </div>
+                    <div className={styles.formRow}>
+                        <FormRichTextEditor
+                            id="description"
+                            name="description"
+                            label="Description"
+                            placeholder="Enter description..."
+                            minHeight={150}
+                        />
+                    </div>
+                    <div className={styles.formRow}>
+                        <div className={styles.flex1}>
+                            <FormTextInput
+                                id="addressLine"
+                                name="addressLine"
+                                label="Address line"
                             />
                         </div>
-                        <div className={styles.formRow}>
-                            <div className={styles.flex1}>
-                                <FormTextInput
-                                    id="addressLine"
-                                    name="addressLine"
-                                    label="Address line"
-                                />
-                            </div>
-                            <div className={styles.flex1}>
-                                <FormTextInput id="area" name="area" label="Area" />
-                            </div>
+                        <div className={styles.flex1}>
+                            <FormTextInput id="area" name="area" label="Area" />
                         </div>
-                        <div className={styles.formRow}>
-                            <div className={styles.flex1}>
-                                <FormTextInput id="upazilla" name="upazilla" label="Upazilla" />
-                            </div>
-                            <div className={styles.flex1}>
-                                <FormTextInput id="district" name="district" label="District" />
-                            </div>
+                    </div>
+                    <div className={styles.formRow}>
+                        <div className={styles.flex1}>
+                            <FormTextInput id="upazilla" name="upazilla" label="Upazilla" />
                         </div>
-                        <ButtonSection className={styles.buttonSection}>
-                            <button className="button" type="submit" disabled={hasReachedLimit}>
-                                SUBMIT
-                            </button>
-                        </ButtonSection>
-                    </Form>
-                </div>
+                        <div className={styles.flex1}>
+                            <FormTextInput id="district" name="district" label="District" />
+                        </div>
+                    </div>
+                    <ButtonSection className={styles.buttonSection}>
+                        <button className="button" type="submit" disabled={hasReachedLimit}>
+                            SUBMIT
+                        </button>
+                    </ButtonSection>
+                </Form>
             </CardContainer>
         </div>
     );
