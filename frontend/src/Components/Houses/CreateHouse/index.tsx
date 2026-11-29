@@ -5,6 +5,7 @@ import { FormikHelpers } from 'formik';
 import CardContainer from '../../CardContainer';
 import CustomErrorMessage from '../../Custom/CustomErrorMessage';
 import ButtonSection from '../../Custom/CustomButton/ButtonSection';
+import TabComponentLoader from '../../Custom/CustomLoadingItems/TabComponentLoader';
 
 import Form from '../../Custom/Form';
 import FormTextInput from '../../Custom/Form/FormComponent/FormTextInput';
@@ -21,7 +22,6 @@ import {
 
 import styles from './styles.module.css';
 import { ReducerStateType } from '../../../Redux/reducers';
-import TabComponentLoader from '../../Custom/CustomLoadingItems/TabComponentLoader';
 
 export interface CreateHouseProps {
     createdHouseCount?: number | null;
