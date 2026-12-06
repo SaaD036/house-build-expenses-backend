@@ -10,6 +10,10 @@
     "FETCH_CREATED_HOUSE_COUNT": {
         "path": "/house/total-created-house",
         "method": "GET"
+    },
+    "CREATE_HOUSE": {
+        "path": "/house",
+        "method": "POST"
     }
 }
 

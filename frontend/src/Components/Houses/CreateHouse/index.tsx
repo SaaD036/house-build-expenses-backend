@@ -12,7 +12,7 @@ import FormTextInput from '../../Custom/Form/FormComponent/FormTextInput';
 import FormNumberInput from '../../Custom/Form/FormComponent/FormNumberInput';
 import FormRichTextEditor from '../../Custom/Form/FormComponent/FormRichTextEditor';
 
-import { fetchCreatedHouseCount } from '../../../Redux/actions/houseAction';
+import { createHouseAction, fetchCreatedHouseCount } from '../../../Redux/actions/houseAction';
 
 import {
     CREATE_HOUSE_FORM_VALIDATOR,
@@ -26,10 +26,12 @@ import { ReducerStateType } from '../../../Redux/reducers';
 export interface CreateHouseProps {
     createdHouseCount?: number | null;
     fetchCreatedHouseCount: () => Promise<void>;
+    createHouseAction: (createExpenseFormData: CreateHouseFormValues) => Promise<boolean>;
 }
 
 export const CreateHouse: React.FC<CreateHouseProps> = ({
     createdHouseCount = null,
+    createHouseAction,
     fetchCreatedHouseCount,
 }) => {
     const [isLoading, setIsLoading] = useState(false);
@@ -39,7 +41,15 @@ export const CreateHouse: React.FC<CreateHouseProps> = ({
     const onSubmitCreateExpenseForm = async (
         createExpenseFormData: CreateHouseFormValues,
         formikHelpers: FormikHelpers<object>
-    ) => {};
+    ) => {
+        setIsLoading(true);
+        const houseCreateActionResponse = await createHouseAction(createExpenseFormData);
+        setIsLoading(false);
+
+        if (houseCreateActionResponse) {
+            formikHelpers.resetForm();
+        }
+    };
 
     useEffect(() => {
         const loadCreatedHouseCount = async () => {
@@ -119,6 +129,7 @@ const mapStateToProps = (state: ReducerStateType) => ({
 
 const mapDispatchToProps = {
     fetchCreatedHouseCount,
+    createHouseAction,
 };
 
 export default connect(mapStateToProps, mapDispatchToProps)(CreateHouse);

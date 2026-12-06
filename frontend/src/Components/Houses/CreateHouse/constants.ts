@@ -21,6 +21,7 @@ export interface CreateHouseFormValues {
     area: string;
     upazilla: string;
     district: string;
+    image: File | null;
 }
 
 export const INITIAL_CREATE_HOUSE_VALUES: CreateHouseFormValues = {
@@ -31,4 +32,5 @@ export const INITIAL_CREATE_HOUSE_VALUES: CreateHouseFormValues = {
     area: '',
     upazilla: '',
     district: '',
+    image: null,
 };
