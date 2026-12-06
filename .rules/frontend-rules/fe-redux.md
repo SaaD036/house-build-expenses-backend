@@ -1,12 +1,12 @@
 # Classic Redux & API Integration Architecture Rules
 
-When adding any new API endpoint, state slice, or connecting a React component to the Redux store in `frontend/src/`, strictly follow this Classic Redux pattern. **NEVER** use Redux Toolkit (`@reduxjs/toolkit`), `createSlice`, `useSelector`, or `useDispatch`.
+When adding any new API endpoint, state slice, or connecting a React component to the Redux store in `house-build-expenses-backend/frontend/src/`, strictly follow this Classic Redux pattern. **NEVER** use Redux Toolkit (`@reduxjs/toolkit`), `createSlice`, `useSelector`, or `useDispatch`.
 
 ---
 
-## Step 1: Register API Endpoint (`frontend/src/Redux/apiServices/APIs/`)
+## Step 1: Register API Endpoint (`house-build-expenses-backend/frontend/src/Redux/apiServices/APIs/`)
 
-- Define the endpoint path and HTTP method inside the appropriate module file under `frontend/src/Redux/apiServices/APIs/`.
+- Define the endpoint path and HTTP method inside the appropriate module file under `house-build-expenses-backend/frontend/src/Redux/apiServices/APIs/`.
 - **Exact Format:**
     ```json
     {
@@ -17,23 +17,23 @@ When adding any new API endpoint, state slice, or connecting a React component t
     }
     ```
 
-## Step 2: Declare Action Type & State Interface (`frontend/src/Redux/types/`)
+## Step 2: Declare Action Type & State Interface (`house-build-expenses-backend/frontend/src/Redux/types/`)
 
-- Export uppercase snake_case action type constants and update the module's state interface (`ReducerType`) in `frontend/src/Redux/types/`.
+- Export uppercase snake_case action type constants and update the module's state interface (`DomainReducerStateType`) in `house-build-expenses-backend/frontend/src/Redux/types/`.
 - **Exact Format:**
     ```typescript
     export const ACTION_TYPE = 'ACTION_TYPE';
     ```
 
-## Step 3: Update Reducer (`frontend/src/Redux/reducers/`)
+## Step 3: Update Reducer (`house-build-expenses-backend/frontend/src/Redux/reducers/`)
 
-- Update `initialState` and the module's reducer function inside the relevant file under `frontend/src/Redux/reducers/` using explicit `if (type === ACTION_TYPE)` checks returning a new immutable state object.
+- Update `initialState` and the module's reducer function inside the relevant file under `house-build-expenses-backend/frontend/src/Redux/reducers/` using explicit `if (type === ACTION_TYPE)` checks returning a new immutable state object.
 - **Exact Pattern:**
 
     ```typescript
     const reducer = (
         state = initialState,
-        action: { type: string; payload: Partial<DomainReducerStateType> } // for house, DomainReducerStateType will be HouseReducerStateType
+        action: { type: string; payload: Partial<DomainReducerStateType> } // e.g., HouseReducerStateType
     ) => {
         const { type, payload } = action;
 
@@ -48,29 +48,37 @@ When adding any new API endpoint, state slice, or connecting a React component t
     };
     ```
 
-- If creating a new reducer file, register it in `frontend/src/Redux/reducers/index.ts`.
+- If creating a new reducer file, register it in `house-build-expenses-backend/frontend/src/Redux/reducers/index.ts`.
 
-## Step 4: Create Thunk Action (`frontend/src/Redux/actions/`)
+## Step 4: Create Thunk Action (`house-build-expenses-backend/frontend/src/Redux/actions/`)
 
-- Create asynchronous thunk action functions in the corresponding file under `frontend/src/Redux/actions/` using `DispatchType`.
+- Import `Dispatch` from `'redux'` and create asynchronous thunk action functions in the corresponding file under `house-build-expenses-backend/frontend/src/Redux/actions/`.
 - **Exact Pattern:**
 
     ```typescript
+    import { Dispatch } from 'redux';
+
     type DispatchType = Dispatch<{ type: string; payload: Partial<DomainReducerStateType> }>;
 
-    export const actionMethodName = (params1: Params1Type) => async (dispatch: DispatchType) => {
-        // Call API service
-        // Handle loading/errors consistently with sibling actions
-        // Dispatch { type, payload }
-    };
+    export const actionMethodName =
+        (params1: Params1Type) =>
+        async (dispatch: DispatchType): Promise<boolean> => {
+            try {
+                // Call API service & validate response
+                // Dispatch { type, payload }
+                return true;
+            } catch (error) {
+                // Handle error toast
+                return false;
+            }
+        };
     ```
 
-## Step 5: Call the API and Extract Data (`frontend/src/Redux/actions/`)
+## Step 5: Call the API and Extract Data (`house-build-expenses-backend/frontend/src/Redux/actions/`)
 
-- Build the URL using `buildURL` from `frontend/src/Redux/apiServices/buildURL.ts`.
-    - **Signature:** `(path: string, variables: any = {}, params: any = {})`
-    - Here `variables` are path params and `params` are query params.
-- Call `callAxiosAPI` from `frontend/src/Redux/apiServices/calAPPI.ts` using this exact format (pass `FormData` directly in `data` when uploading files/images):
+- Build the URL using `buildURL` from `house-build-expenses-backend/frontend/src/Redux/apiServices/buildURL.ts`.
+    - **Signature:** `(path: string, variables: any = {}, params: any = {})` (`variables` = path params, `params` = query params).
+- Call `callAxiosAPI` from `house-build-expenses-backend/frontend/src/Redux/apiServices/calAPPI.ts` using this exact format (pass `FormData` directly in `data` when uploading files/images):
 
     ```typescript
     const { status, data } = await callAxiosAPI({
@@ -94,11 +102,11 @@ When adding any new API endpoint, state slice, or connecting a React component t
     }
     ```
 - **Validation & Error Handling Rules:**
-    1. Use `HTTP_STATUS_CODE` from `frontend/src/Constants/HTTP.ts` for api response validation. At the beginning of try block, destructure it.
-    2. Check `status` first: if `status` is equal to HTTP_STATUS_CODE.UNAUTHENTICATED or HTTP_STATUS_CODE.UNAUTHORIZED, throw `ValidationError`(imported from`frontend/src/ErrorHandlers/ValidationError.ts`) with proper message for unaccessible resource.
-    3. For HTTP_STATUS_CODE.NOT_FOUND, throw `ValidationError` with proper not found message.
-    4. Check boolean flags & fallback status: `if (!success || status >= 400)`, throw `ValidationError` with `message || 'Something went wrong'`
-    5. In the `catch` block, trigger an error toast via `initiateToast` from `frontend/src/Components/Custom/CustomToast/index.tsx`:
+    1. Destructure `HTTP_STATUS_CODE` from `house-build-expenses-backend/frontend/src/Constants/HTTP.ts` at the beginning of the `try` block.
+    2. Check `status` first: if `status === HTTP_STATUS_CODE.UNAUTHENTICATED || status === HTTP_STATUS_CODE.UNAUTHORIZED`, throw `ValidationError` (imported from `house-build-expenses-backend/frontend/src/ErrorHandlers/ValidationError.ts`) with a proper message for inaccessible resources.
+    3. For `HTTP_STATUS_CODE.NOT_FOUND`, throw `ValidationError` with a proper not-found message.
+    4. Check boolean flags & fallback status: `if (!success || status >= 400)`, throw `ValidationError` with `message || 'Something went wrong'`.
+    5. In the `catch` block, trigger an error toast via `initiateToast` from `house-build-expenses-backend/frontend/src/Components/Custom/CustomToast/index.tsx`:
         ```typescript
         catch (error) {
             if (error instanceof Error) {
@@ -107,6 +115,7 @@ When adding any new API endpoint, state slice, or connecting a React component t
                     message: error.message.toString(),
                 });
             }
+            return false;
         }
         ```
     6. For `POST`, `PUT`, `PATCH`, and `DELETE` requests, trigger a success toast (`initiateToast({ type: 'success', message })`) after a successful API call.
@@ -118,10 +127,10 @@ When adding any new API endpoint, state slice, or connecting a React component t
 
     ```typescript
     import { connect, ConnectedProps } from 'react-redux';
-    import { ReducerStateType } from '{proper-path}/Redux/reducers';
+    import { RootState } from '{proper-path}/Redux/reducers';
 
-    const mapStateToProps = (state: ReducerStateType) => ({
-        // map required state slices
+    const mapStateToProps = (state: RootState) => ({
+        // map required state slices (e.g., state.house.createHouseCount)
     });
 
     const mapDispatchToProps = {
@@ -136,4 +145,4 @@ When adding any new API endpoint, state slice, or connecting a React component t
 
 ## Token-Saving Rule
 
-- Read ONLY the target module files (`APIs/<module>`, `types/<module>`, `reducers/<module>`, `actions/<module>`) and never scan unrelated Redux files.
+- Read ONLY the target module files (`APIs/<module>`, `types/<module>`, `reducers/<module>`, `actions/<module>`) using the exact prefix `house-build-expenses-backend/frontend/src/` and never scan unrelated Redux files or run terminal directory commands.
