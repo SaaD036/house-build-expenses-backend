@@ -8,7 +8,8 @@ import { FormPropsType } from './interface';
 import styles from './styles.module.css';
 
 const Form = <T,>(props: FormPropsType<T>) => {
-    const { children, validationObject, initialValue, onFormValueChange, onSubmit } = props;
+    const { children, disable, validationObject, initialValue, onFormValueChange, onSubmit } =
+        props;
 
     return (
         <Formik
@@ -21,7 +22,11 @@ const Form = <T,>(props: FormPropsType<T>) => {
             }
         >
             {(formik) => (
-                <form onSubmit={formik.handleSubmit} className={styles.formWrapper}>
+                <form
+                    onSubmit={formik.handleSubmit}
+                    className={styles.formWrapper}
+                    style={disable ? { pointerEvents: 'none' } : undefined}
+                >
                     <FormObserver onFormValueChange={onFormValueChange} />
                     {children}
                 </form>

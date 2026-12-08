@@ -7,7 +7,13 @@ import { callAxiosAPI } from '../apiServices/calAPPI';
 import { initiateToast } from '../../Components/Custom/CustomToast';
 import { prepareHouseDataFromApiResponse } from '../../Utilities/Houses/HouseApi';
 
-import { FETCH_HOUSE_LIST, FETCH_HOUSE_DETAILS, FETCH_HOUSE_DETAILS_ERROR } from '../types/houses';
+import {
+    FETCH_HOUSE_LIST,
+    FETCH_HOUSE_DETAILS,
+    FETCH_HOUSE_DETAILS_ERROR,
+    FETCH_CREATED_HOUSE_COUNT,
+    CREATE_HOUSE,
+} from '../types/houses';
 
 import { HTTP_STATUS_CODE } from '../../Constants/HTTP';
 import houseAPIs from '../apiServices/APIs/houseAPIs.json';
@@ -15,6 +21,7 @@ import ValidationError from '../../ErrorHandlers/ValidationError';
 
 import { HouseType } from '../../Types/Houses';
 import { HouseReducerStateType } from '../reducers/reducerDataType';
+import { CreateHouseFormValues } from '../../Components/Houses/CreateHouse/constants';
 
 type DispatchType = Dispatch<{ type: string; payload: Partial<HouseReducerStateType> }>;
 
@@ -92,3 +99,100 @@ export const clearHouseDetailsData = () => (dispatch: DispatchType) => {
         payload: {},
     });
 };
+
+export const fetchCreatedHouseCount = () => async (dispatch: DispatchType) => {
+    try {
+        const { path, method } = houseAPIs.FETCH_CREATED_HOUSE_COUNT;
+        const { status, data: createdHouseCountResponse } = await callAxiosAPI({
+            url: buildURL(path),
+            method: method as Method,
+        });
+
+        const { success, data, error, message } = createdHouseCountResponse;
+
+        if (status > HTTP_STATUS_CODE.VALID_STATUS_LIMIT) {
+            throw new ValidationError('Can not fetch created house count');
+        }
+
+        if (!success || error) {
+            throw new ValidationError(message || 'Can not fetch created house count');
+        }
+
+        const createdHouseCount = get(data, 'totalCreatedHouseCount', 0);
+
+        dispatch({
+            type: FETCH_CREATED_HOUSE_COUNT,
+            payload: { createdHouseCount },
+        });
+    } catch (error) {
+        if (error instanceof Error) {
+            initiateToast({
+                type: 'error',
+                message: error.message.toString(),
+            });
+        }
+    }
+};
+
+export const createHouseAction =
+    (houseFormData: CreateHouseFormValues) => async (dispatch: DispatchType) => {
+        try {
+            const { UNAUTHENTICATED, UNAUTHORIZED, NOT_FOUND } = HTTP_STATUS_CODE;
+
+            const formData = new FormData();
+            formData.append('name', houseFormData.title);
+            formData.append('floorCount', String(houseFormData.floors));
+            formData.append('description', houseFormData.description || '');
+
+            formData.append('address[address_line]', houseFormData.addressLine);
+            formData.append('address[area]', houseFormData.area);
+            formData.append('address[upazilla]', houseFormData.upazilla);
+            formData.append('address[district]', houseFormData.district);
+
+            if ((houseFormData as any).image) {
+                formData.append('image', (houseFormData as any).image);
+            }
+
+            const { path, method } = houseAPIs.CREATE_HOUSE;
+            const { status, data } = await callAxiosAPI({
+                url: buildURL(path),
+                method: method as Method,
+                data: formData,
+            });
+
+            if (status === UNAUTHENTICATED || status === UNAUTHORIZED) {
+                throw new ValidationError('You can not create new houses');
+            }
+
+            if (status === NOT_FOUND) {
+                throw new ValidationError('House is not found');
+            }
+
+            const { success, message } = data;
+
+            if (!success || status >= 400) {
+                throw new ValidationError(message || 'House can not be created');
+            }
+
+            dispatch({
+                type: CREATE_HOUSE,
+                payload: {},
+            });
+
+            initiateToast({
+                type: 'success',
+                message,
+            });
+
+            return true;
+        } catch (error) {
+            if (error instanceof Error) {
+                initiateToast({
+                    type: 'error',
+                    message: error.message.toString(),
+                });
+            }
+
+            return false;
+        }
+    };

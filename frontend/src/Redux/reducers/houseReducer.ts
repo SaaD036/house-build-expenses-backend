@@ -1,4 +1,10 @@
-import { FETCH_HOUSE_DETAILS, FETCH_HOUSE_DETAILS_ERROR, FETCH_HOUSE_LIST } from '../types/houses';
+import {
+    FETCH_HOUSE_DETAILS,
+    FETCH_HOUSE_DETAILS_ERROR,
+    FETCH_HOUSE_LIST,
+    FETCH_CREATED_HOUSE_COUNT,
+    CREATE_HOUSE,
+} from '../types/houses';
 
 import { HouseReducerStateType } from './reducerDataType';
 
@@ -7,14 +13,17 @@ const initialState: HouseReducerStateType = {
     houseList: null,
     houseCount: null,
     houseLastFetchTime: null,
+    createdHouseCount: 0,
 };
 
 const reducer = (
-    state = initialState,
+    state: HouseReducerStateType & { createHouseCount?: any } = initialState,
     action: { type: string; payload: Partial<HouseReducerStateType> }
 ) => {
-    if (action.type === FETCH_HOUSE_LIST) {
-        const { houseList, houseCount } = action.payload;
+    const { type, payload } = action;
+
+    if (type === FETCH_HOUSE_LIST) {
+        const { houseList, houseCount } = payload;
 
         return {
             ...state,
@@ -23,8 +32,8 @@ const reducer = (
         };
     }
 
-    if (action.type === FETCH_HOUSE_DETAILS) {
-        const { house } = action.payload;
+    if (type === FETCH_HOUSE_DETAILS) {
+        const { house } = payload;
 
         return {
             ...state,
@@ -33,11 +42,27 @@ const reducer = (
         };
     }
 
-    if (action.type === FETCH_HOUSE_DETAILS_ERROR) {
+    if (type === FETCH_HOUSE_DETAILS_ERROR) {
         return {
             ...state,
             house: null,
             houseLastFetchTime: new Date(),
+        };
+    }
+
+    if (type === FETCH_CREATED_HOUSE_COUNT) {
+        const { createdHouseCount } = payload;
+
+        return {
+            ...state,
+            createdHouseCount,
+        };
+    }
+
+    if (type === CREATE_HOUSE) {
+        return {
+            ...state,
+            createdHouseCount: state.createdHouseCount + 1,
         };
     }
 
