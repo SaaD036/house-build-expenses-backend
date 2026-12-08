@@ -11,6 +11,7 @@ import Form from '../../Custom/Form';
 import FormTextInput from '../../Custom/Form/FormComponent/FormTextInput';
 import FormNumberInput from '../../Custom/Form/FormComponent/FormNumberInput';
 import FormRichTextEditor from '../../Custom/Form/FormComponent/FormRichTextEditor';
+import FormImageUploader from '../../Custom/Form/FormComponent/FormImageUploader';
 
 import { createHouseAction, fetchCreatedHouseCount } from '../../../Redux/actions/houseAction';
 
@@ -22,7 +23,6 @@ import {
 
 import styles from './styles.module.css';
 import { ReducerStateType } from '../../../Redux/reducers';
-import CustomImageUploader from '../../Custom/CustomImageUploader';
 
 export interface CreateHouseProps {
     createdHouseCount?: number | null;
@@ -36,7 +36,6 @@ export const CreateHouse: React.FC<CreateHouseProps> = ({
     fetchCreatedHouseCount,
 }) => {
     const [isLoading, setIsLoading] = useState(false);
-    const [image, setImage] = useState<File | null>(null);
 
     const hasReachedLimit = createdHouseCount !== null && createdHouseCount >= 2;
 
@@ -114,7 +113,7 @@ export const CreateHouse: React.FC<CreateHouseProps> = ({
                             <FormTextInput id="district" name="district" label="District" />
                         </div>
                     </div>
-                    <CustomImageUploader image={image} onChange={(img) => setImage(img)} />
+                    <FormImageUploader id="image" name="image" />
                     <ButtonSection className={styles.buttonSection}>
                         <button className="button" type="submit" disabled={hasReachedLimit}>
                             SUBMIT
