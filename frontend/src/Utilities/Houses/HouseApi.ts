@@ -17,4 +17,6 @@ export const prepareHouseDataFromApiResponse = (house: any): HouseType => ({
     isApproved: house.isApproved,
     owner: house.owner,
     accessForLoggedInUser: get(house, 'accessType', undefined),
+    description: house.description ?? null,
+    image: house.imageUrl ?? null,
 });

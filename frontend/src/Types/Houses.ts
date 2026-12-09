@@ -25,4 +25,6 @@ export type HouseType = {
     isApproved: boolean;
     owner: HouseUserType;
     accessForLoggedInUser?: HouseAccessForLoggedInUserType;
+    description: string | null;
+    image: string | null;
 };
