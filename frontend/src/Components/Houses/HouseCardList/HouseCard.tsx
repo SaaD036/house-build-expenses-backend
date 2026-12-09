@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
+import HomeWorkOutlinedIcon from '@mui/icons-material/HomeWorkOutlined';
 import { Card, CardContent, Typography, Box, IconButton } from '@mui/material';
 
 import { formatDate } from '../../../Utilities/Date';
@@ -75,6 +76,32 @@ const HouseCard = (props: HouseCardPropsType) => {
         );
     };
 
+    const renderDescriptionSection = () => {
+        const plainDescription = house.description
+            ? house.description.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()
+            : '';
+
+        return (
+            <Box style={{ marginTop: '15px' }}>
+                <div className={styles.cardBodyItemSectionTitle}>Description</div>
+                <Typography
+                    variant="body2"
+                    color={plainDescription ? 'text.secondary' : 'text.disabled'}
+                    sx={{
+                        marginTop: '5px',
+                        display: '-webkit-box',
+                        WebkitLineClamp: 2,
+                        WebkitBoxOrient: 'vertical',
+                        overflow: 'hidden',
+                        fontStyle: plainDescription ? 'normal' : 'italic',
+                    }}
+                >
+                    {plainDescription || 'No description provided'}
+                </Typography>
+            </Box>
+        );
+    };
+
     const renderCardBodySection = () => {
         const { owner } = house;
 
@@ -86,6 +113,7 @@ const HouseCard = (props: HouseCardPropsType) => {
                         {owner.firstName} {owner.lastName}
                     </span>
                 </Typography>
+                {renderDescriptionSection()}
                 {renderAddressSection()}
                 {renderCardFooterSection()}
                 <Typography variant="caption" className={styles.lastUpdatedText}>
@@ -108,17 +136,42 @@ const HouseCard = (props: HouseCardPropsType) => {
                 </Link>
             </CardContent>
             <CardContent className="center">
-                <img
-                    src=""
-                    alt=""
-                    style={{
-                        height: '80px',
-                        width: '80px',
-                        padding: '3px',
-                        border: '2px solid #158901',
-                        borderRadius: '50%',
-                    }}
-                />
+                {house.image ? (
+                    <img
+                        src={house.image}
+                        alt={house.name}
+                        style={{
+                            height: '80px',
+                            width: '80px',
+                            objectFit: 'cover',
+                            padding: '3px',
+                            border: '2px solid #158901',
+                            borderRadius: '50%',
+                        }}
+                    />
+                ) : (
+                    <Box
+                        sx={{
+                            height: '80px',
+                            width: '80px',
+                            backgroundColor: '#f5f7f5',
+                            border: '2px solid #158901',
+                            borderRadius: '50%',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            boxSizing: 'border-box',
+                        }}
+                    >
+                        <HomeWorkOutlinedIcon
+                            sx={{
+                                fontSize: '40px',
+                                color: '#158901',
+                                opacity: 0.7,
+                            }}
+                        />
+                    </Box>
+                )}
             </CardContent>
             {renderCardBodySection()}
         </Card>
