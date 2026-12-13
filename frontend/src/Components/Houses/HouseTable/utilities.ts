@@ -1,9 +1,11 @@
+import React from 'react';
 import { HouseType } from '../../../Types/Houses';
 import { formatDate } from '../../../Utilities/Date';
 
 export const getHouseTableRowData = (
     houses: HouseType[],
-    renderOpenColumnItems: (slug: string) => React.ReactNode
+    renderOpenColumnItems: (slug: string) => React.ReactNode,
+    getActionColumnItem: (house: HouseType) => React.ReactNode
 ) => {
     return houses.map((house: HouseType) => ({
         name: {
@@ -27,5 +29,9 @@ export const getHouseTableRowData = (
         open: {
             value: renderOpenColumnItems(house.slug),
         },
+        action: {
+            value: getActionColumnItem(house),
+        },
     }));
 };
+
