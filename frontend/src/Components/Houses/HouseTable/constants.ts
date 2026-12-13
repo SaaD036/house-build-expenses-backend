@@ -29,4 +29,9 @@ export const HOUSE_TABLE_COLUMNS = [
         key: 'open',
         label: 'Open House',
     },
+    {
+        key: 'action',
+        label: 'Action',
+    },
 ];
+
