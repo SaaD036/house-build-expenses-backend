@@ -11,3 +11,9 @@ export type HouseTablePopersPropsType = {
     onSeeHouseEditHistory?: (house: HouseType) => void;
     onSeeHouseAccess?: (house: HouseType) => void;
 };
+
+export type HouseTableActionColumnPropsType = {
+    selectedHouse: HouseType;
+    actionColumMenuAnchorEl: HTMLElement | null;
+    setActionColumMenuAnchorEl: (el: HTMLElement | null) => void;
+};

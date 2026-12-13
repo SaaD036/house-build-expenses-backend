@@ -46,26 +46,6 @@ const HouseTable = (props: HouseTablePropsType) => {
         );
     };
 
-    const onEditHouse = (house: HouseType) => {
-        // Placeholder handler for Edit house
-    };
-
-    const onDeleteHouse = (house: HouseType) => {
-        // Placeholder handler for Delete house
-    };
-
-    const onSeeHouseDetails = (house: HouseType) => {
-        // Placeholder handler for See house details
-    };
-
-    const onSeeHouseEditHistory = (house: HouseType) => {
-        // Placeholder handler for See house edit history
-    };
-
-    const onSeeHouseAccess = (house: HouseType) => {
-        // Placeholder handler for See house access
-    };
-
     return (
         <div>
             {selectedHouse && (
@@ -74,11 +54,6 @@ const HouseTable = (props: HouseTablePropsType) => {
                     setSelectedHouse={setSelectedHouse}
                     actionColumMenuAnchorEl={actionColumMenuAnchorEl}
                     setActionColumMenuAnchorEl={setActionColumMenuAnchorEl}
-                    onEditHouse={onEditHouse}
-                    onDeleteHouse={onDeleteHouse}
-                    onSeeHouseDetails={onSeeHouseDetails}
-                    onSeeHouseEditHistory={onSeeHouseEditHistory}
-                    onSeeHouseAccess={onSeeHouseAccess}
                 />
             )}
             <CustomTable
@@ -97,4 +72,3 @@ const HouseTable = (props: HouseTablePropsType) => {
 };
 
 export default HouseTable;
-
