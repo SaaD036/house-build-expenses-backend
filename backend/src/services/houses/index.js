@@ -25,6 +25,7 @@ const { HOUSE_TABLE_COLUMN_NAMES } = require('../../constants/houses/houseTables
 
 const fetchHouseListService = async (params, loggedInUser) => {
     const { offset, limit, where } = prepareFiltersForHousesList(params);
+    const { ownerType = 'owned', accessType = null } = params;
 
     const [housesList, houseCount] = await Promise.all([
         House.findAll({
@@ -37,10 +38,10 @@ const fetchHouseListService = async (params, loggedInUser) => {
             ],
             offset,
             limit,
-            where: prepareWhereFilterForHouseAccess(loggedInUser, where),
+            where: prepareWhereFilterForHouseAccess(loggedInUser, where, { ownerType, accessType }),
         }),
         House.count({
-            where: prepareWhereFilterForHouseAccess(loggedInUser, where),
+            where: prepareWhereFilterForHouseAccess(loggedInUser, where, { ownerType, accessType }),
             include: [
                 {
                     association: 'owner',
@@ -82,9 +83,13 @@ const createHouseService = async (payloads, loggedInUser) => {
 
 const fetchHouseDetailsBySlugService = async (slug, loggedInUser) => {
     const houseDetails = await House.findOne({
-        where: prepareWhereFilterForHouseAccess(loggedInUser, {
-            slug,
-        }),
+        where: prepareWhereFilterForHouseAccess(
+            loggedInUser,
+            {
+                slug,
+            },
+            { ownerType: 'all' }
+        ),
         include: [
             {
                 association: 'owner',

@@ -8,6 +8,7 @@ const {
 
 const { sequelize } = require('../../models');
 const { UserRole } = require('../../constants/roles');
+const { HOUSE_ACCESS_TYPE } = require('../../constants/houses/houseAccess');
 
 /**
  * @return {offset, limit, where}
@@ -51,25 +52,53 @@ const prepareFiltersForHousesList = (params) => {
     };
 };
 
-const prepareWhereFilterForHouseAccess = (loggedInUser, existingWhere = {}) => {
+const prepareWhereFilterForHouseAccess = (
+    loggedInUser,
+    existingWhere = {},
+    options = {},
+    accessTypeParam = null
+) => {
     if (loggedInUser.role !== UserRole.USER) {
         return existingWhere;
     }
 
-    const userAccessWhere = {
-        [Op.or]: [
-            { ownerId: loggedInUser.id },
-            {
-                id: {
-                    [Op.in]: Sequelize.literal(`(
+    let ownerType = 'owned';
+    let accessType = null;
+
+    if (typeof options === 'string') {
+        ownerType = options;
+        accessType = accessTypeParam;
+    } else if (options && typeof options === 'object') {
+        if (options.ownerType) ownerType = options.ownerType;
+        if (options.accessType) accessType = options.accessType;
+    }
+
+    const ownedCondition = { ownerId: loggedInUser.id };
+    const accessTypeCondition =
+        accessType === HOUSE_ACCESS_TYPE.CONTRIBUTOR || accessType === HOUSE_ACCESS_TYPE.VIEWER
+            ? ` AND access_type = ${sequelize.escape(accessType)}`
+            : '';
+    const sharedCondition = {
+        ownerId: { [Op.ne]: loggedInUser.id },
+        id: {
+            [Op.in]: Sequelize.literal(`(
                         SELECT house_id
                         FROM house_access
-                        WHERE user_id = ${sequelize.escape(loggedInUser.id)})
+                        WHERE user_id = ${sequelize.escape(loggedInUser.id)}${accessTypeCondition})
                     `),
-                },
-            },
-        ],
+        },
     };
+
+    let userAccessWhere;
+    if (ownerType === 'shared') {
+        userAccessWhere = sharedCondition;
+    } else if (ownerType === 'all') {
+        userAccessWhere = {
+            [Op.or]: [ownedCondition, sharedCondition],
+        };
+    } else {
+        userAccessWhere = ownedCondition;
+    }
 
     return {
         ...existingWhere,

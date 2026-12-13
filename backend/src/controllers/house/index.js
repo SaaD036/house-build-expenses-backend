@@ -22,7 +22,17 @@ const { HTTP_STATUS } = require('../../constants/http');
  */
 const getAllHouses = async (req, res, next) => {
     try {
-        const { name, ownerName, floorCount, floorCountOperator, page, limit } = req.query;
+        const {
+            name,
+            ownerName,
+            floorCount,
+            floorCountOperator,
+            page,
+            limit,
+            ownerType = 'owned',
+            accessType = null,
+        } = req.query;
+
         const { housesList, houseCount } = await fetchHouseListService(
             {
                 name,
@@ -31,6 +41,8 @@ const getAllHouses = async (req, res, next) => {
                 floorCountOperator,
                 limit: isNaN(limit) ? 10 : Number(limit),
                 page: isNaN(page) ? 1 : Number(page),
+                ownerType,
+                accessType,
             },
             req.user
         );
