@@ -21,7 +21,7 @@ import ValidationError from '../../ErrorHandlers/ValidationError';
 
 import { HouseType } from '../../Types/Houses';
 import { HouseReducerStateType } from '../reducers/reducerDataType';
-import { CreateHouseFormValues } from '../../Components/Houses/CreateHouse/constants';
+import { CreateHouseFormValueType } from '../../Components/Houses/CreateHouse/constants';
 
 type DispatchType = Dispatch<{ type: string; payload: Partial<HouseReducerStateType> }>;
 
@@ -135,7 +135,7 @@ export const fetchCreatedHouseCount = () => async (dispatch: DispatchType) => {
 };
 
 export const createHouseAction =
-    (houseFormData: CreateHouseFormValues) => async (dispatch: DispatchType) => {
+    (houseFormData: CreateHouseFormValueType) => async (dispatch: DispatchType) => {
         try {
             const { UNAUTHENTICATED, UNAUTHORIZED, NOT_FOUND } = HTTP_STATUS_CODE;
 
