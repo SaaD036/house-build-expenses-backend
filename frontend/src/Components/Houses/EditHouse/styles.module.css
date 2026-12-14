@@ -2,7 +2,6 @@
     display: flex;
     gap: 16px;
     width: 100%;
-    min-width: 550px;
 }
 
 .flex3 {
@@ -29,7 +28,6 @@
     .formRow {
         flex-direction: column;
         gap: 16px;
-        min-width: 100%;
     }
 
     .flex3,

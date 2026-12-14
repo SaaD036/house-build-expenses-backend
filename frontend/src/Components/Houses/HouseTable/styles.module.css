@@ -17,3 +17,14 @@
     border-radius: 50%;
 }
 
+.editHouseModalChildren {
+    min-width: 550px;
+}
+
+@media (max-width: 768px) {
+    .editHouseModalChildren {
+        flex-direction: column;
+        gap: 16px;
+        min-width: 100%;
+    }
+}
