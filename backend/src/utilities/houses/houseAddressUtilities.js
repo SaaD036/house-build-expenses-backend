@@ -15,7 +15,7 @@ const isHouseAddressValidated = (value) => {
     }
 };
 
-const compareHouseAddress = (address1, address2) => {
+const compareHouseAddress = (address1 = {}, address2 = {}) => {
     return HOUSE_ADDRESS_KEYS.every((key) => isTwoAddressValueEqual(address1[key], address2[key]));
 };
 

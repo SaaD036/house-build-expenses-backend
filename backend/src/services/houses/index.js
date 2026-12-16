@@ -206,7 +206,7 @@ const updateHouseService = async (id, bodyData = {}, loggedInUser) => {
         houseDetails.floorCount = Number(floorCount);
     }
 
-    if (!!address && !compareHouseAddress(address)) {
+    if (!!address && !compareHouseAddress(address, houseDetails.address)) {
         updateLog.push(
             prepareDataForHouseEditTableRow(
                 id,

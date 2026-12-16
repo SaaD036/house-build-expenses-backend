@@ -110,9 +110,19 @@ const getSingleHouseBySlug = async (req, res, next) => {
 const updateHouse = async (req, res, next) => {
     try {
         const { houseId } = req.params;
-        const payload = { ...req.body };
+        const { name, address, floorCount, description } = req.body;
 
-        await updateHouseService(houseId, { ...payload, imageFile: req.file }, req.user);
+        await updateHouseService(
+            houseId,
+            {
+                name,
+                address: JSON.parse(JSON.stringify(address)),
+                floorCount,
+                description,
+                imageFile: req.file,
+            },
+            req.user
+        );
 
         return sendApiSuccessResponse(res, {
             statusCode: HTTP_STATUS.OK,
