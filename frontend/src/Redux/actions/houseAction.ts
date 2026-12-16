@@ -1,3 +1,4 @@
+/* eslint-disable indent */
 import { Dispatch } from 'react';
 import { Method } from 'axios';
 import { get } from 'lodash';
@@ -178,6 +179,65 @@ export const createHouseAction =
                 type: CREATE_HOUSE,
                 payload: {},
             });
+
+            initiateToast({
+                type: 'success',
+                message,
+            });
+
+            return true;
+        } catch (error) {
+            if (error instanceof Error) {
+                initiateToast({
+                    type: 'error',
+                    message: error.message.toString(),
+                });
+            }
+
+            return false;
+        }
+    };
+
+export const updateHouseAction =
+    (houseId: number | string, houseFormData: CreateHouseFormValueType) =>
+    async (dispatch: DispatchType) => {
+        try {
+            const { path, method } = houseAPIs.UPDATE_HOUSE;
+            const { UNAUTHENTICATED, UNAUTHORIZED, NOT_FOUND } = HTTP_STATUS_CODE;
+
+            const formData = new FormData();
+            formData.append('name', houseFormData.title);
+            formData.append('floorCount', String(houseFormData.floors));
+            formData.append('description', houseFormData.description || '');
+
+            formData.append('address[address_line]', houseFormData.addressLine);
+            formData.append('address[area]', houseFormData.area);
+            formData.append('address[upazilla]', houseFormData.upazilla);
+            formData.append('address[district]', houseFormData.district);
+
+            if ((houseFormData as any).image) {
+                formData.append('image', (houseFormData as any).image);
+            }
+
+            const { status, data } = await callAxiosAPI({
+                url: buildURL(path, { houseId }),
+                method: method as Method,
+                data: formData,
+            });
+
+            if (status === UNAUTHENTICATED || status === UNAUTHORIZED) {
+                throw new ValidationError('You can not update this house');
+            }
+
+            if (status === NOT_FOUND) {
+                throw new ValidationError('House is not found');
+            }
+
+            const { success, message } = data || {};
+
+            if (!success || status >= 400) {
+                throw new ValidationError(message || 'House can not be updated');
+            }
 
             initiateToast({
                 type: 'success',

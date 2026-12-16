@@ -37,7 +37,11 @@ const HouseTablePopers = (props: HouseTablePopersPropsType) => {
             {selectedHouse && (
                 <CustomModal title="Edit House" open={isEditModalOpen} onClose={onCloseEditModal}>
                     <Box className={styles.editHouseModalChildren}>
-                        <EditHouse houseSlug={selectedHouse.slug} />
+                        <EditHouse
+                            houseSlug={selectedHouse.slug}
+                            onEditSuccess={onCloseEditModal}
+                            onEditUnsuccess={() => {}}
+                        />
                     </Box>
                 </CustomModal>
             )}

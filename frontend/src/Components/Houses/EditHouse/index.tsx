@@ -11,7 +11,7 @@ import FormNumberInput from '../../Custom/Form/FormComponent/FormNumberInput';
 import FormRichTextEditor from '../../Custom/Form/FormComponent/FormRichTextEditor';
 import FormImageUploader from '../../Custom/Form/FormComponent/FormImageUploader';
 
-import { fetchHouseDetails } from '../../../Redux/actions/houseAction';
+import { fetchHouseDetails, updateHouseAction } from '../../../Redux/actions/houseAction';
 import { ReducerStateType } from '../../../Redux/reducers';
 import { CREATE_HOUSE_FORM_VALIDATOR, CreateHouseFormValueType } from '../CreateHouse/constants';
 import { EditHouseProps } from './interfaces';
@@ -26,8 +26,12 @@ export const EditHouse: React.FC<EditHouseProps> = ({
     houseSlug,
     houseDetails = null,
     fetchHouseDetails,
+    updateHouseAction,
+    onEditSuccess,
+    onEditUnsuccess,
 }) => {
     const [isLoading, setIsLoading] = useState<boolean>(true);
+    const house = houseDetails;
 
     const initialValues: CreateHouseFormValueType = {
         title: houseDetails?.name || '',
@@ -43,7 +47,27 @@ export const EditHouse: React.FC<EditHouseProps> = ({
     const onSubmitEditHouseForm = async (
         editHouseFormData: CreateHouseFormValueType,
         formikHelpers: FormikHelpers<object>
-    ) => {};
+    ) => {
+        if (!house?.id) {
+            return;
+        }
+
+        formikHelpers.setSubmitting(true);
+
+        try {
+            const isSuccess = await updateHouseAction(house.id, editHouseFormData);
+            formikHelpers.setSubmitting(false);
+
+            if (isSuccess) {
+                onEditSuccess?.();
+            } else {
+                onEditUnsuccess?.();
+            }
+        } catch (error) {
+            formikHelpers.setSubmitting(false);
+            onEditUnsuccess?.();
+        }
+    };
 
     useEffect(() => {
         const loadHouseDetails = async () => {
@@ -134,6 +158,7 @@ const mapStateToProps = (state: ReducerStateType) => ({
 
 const mapDispatchToProps = {
     fetchHouseDetails,
+    updateHouseAction,
 };
 
 export default connect(mapStateToProps, mapDispatchToProps)(EditHouse);
