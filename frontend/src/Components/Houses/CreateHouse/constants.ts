@@ -13,7 +13,7 @@ export const CREATE_HOUSE_FORM_VALIDATOR = Yup.object().shape({
     district: Yup.string().trim().required('District is required'),
 });
 
-export interface CreateHouseFormValues {
+export interface CreateHouseFormValueType {
     title: string;
     floors: number;
     description?: string;
@@ -24,7 +24,7 @@ export interface CreateHouseFormValues {
     image: File | null;
 }
 
-export const INITIAL_CREATE_HOUSE_VALUES: CreateHouseFormValues = {
+export const INITIAL_CREATE_HOUSE_VALUES: CreateHouseFormValueType = {
     title: '',
     floors: 1,
     description: '',

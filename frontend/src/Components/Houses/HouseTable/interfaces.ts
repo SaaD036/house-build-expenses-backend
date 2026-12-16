@@ -16,4 +16,5 @@ export type HouseTableActionColumnPropsType = {
     selectedHouse: HouseType;
     actionColumMenuAnchorEl: HTMLElement | null;
     setActionColumMenuAnchorEl: (el: HTMLElement | null) => void;
+    onEditHouse?: (house: HouseType) => void;
 };

@@ -15,10 +15,19 @@ import { HouseTableActionColumnPropsType } from '../interfaces';
 import { createActionColumnMenuItem } from '../../../Custom/CustomTable/utilities';
 
 const HouseTableActionColumn = (props: HouseTableActionColumnPropsType) => {
-    const { selectedHouse, actionColumMenuAnchorEl, setActionColumMenuAnchorEl } = props;
+    const {
+        selectedHouse,
+        actionColumMenuAnchorEl,
+        setActionColumMenuAnchorEl,
+        onEditHouse: onEditHouseProp,
+    } = props;
 
     const onEditHouse = (house: HouseType) => {
-        // Placeholder handler for Edit house
+        if (onEditHouseProp) {
+            onEditHouseProp(house);
+        }
+
+        setActionColumMenuAnchorEl(null);
     };
 
     const onDeleteHouse = (house: HouseType) => {

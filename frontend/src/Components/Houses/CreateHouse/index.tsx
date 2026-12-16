@@ -18,7 +18,7 @@ import { createHouseAction, fetchCreatedHouseCount } from '../../../Redux/action
 import {
     CREATE_HOUSE_FORM_VALIDATOR,
     INITIAL_CREATE_HOUSE_VALUES,
-    CreateHouseFormValues,
+    CreateHouseFormValueType,
 } from './constants';
 
 import styles from './styles.module.css';
@@ -27,7 +27,7 @@ import { ReducerStateType } from '../../../Redux/reducers';
 export interface CreateHouseProps {
     createdHouseCount?: number | null;
     fetchCreatedHouseCount: () => Promise<void>;
-    createHouseAction: (createExpenseFormData: CreateHouseFormValues) => Promise<boolean>;
+    createHouseAction: (createExpenseFormData: CreateHouseFormValueType) => Promise<boolean>;
 }
 
 export const CreateHouse: React.FC<CreateHouseProps> = ({
@@ -40,7 +40,7 @@ export const CreateHouse: React.FC<CreateHouseProps> = ({
     const hasReachedLimit = createdHouseCount !== null && createdHouseCount >= 2;
 
     const onSubmitCreateExpenseForm = async (
-        createExpenseFormData: CreateHouseFormValues,
+        createExpenseFormData: CreateHouseFormValueType,
         formikHelpers: FormikHelpers<object>
     ) => {
         setIsLoading(true);

@@ -16,11 +16,11 @@ const {
 const { BadRequestError, NotFoundError } = require('../../utilities/errors/ApiError');
 const { compareHouseAddress } = require('../../utilities/houses/houseAddressUtilities');
 const { uploadImageToCloudinary, replaceImageInCloudinary } = require('../../libs/Cloudinary');
+const { getHouseAccessTypeFromQuery } = require('../../utilities/houses/houseAccess');
 
 const { CLOUDINARY_FOLDERS } = require('../../constants');
 const { UserRole } = require('../../constants/roles');
 const { HOUSE_TABLES } = require('../../constants/houses');
-const { HOUSE_ACCESS_TYPE } = require('../../constants/houses/houseAccess');
 const { HOUSE_TABLE_COLUMN_NAMES } = require('../../constants/houses/houseTablesColumnName');
 
 const fetchHouseListService = async (params, loggedInUser) => {
@@ -39,6 +39,22 @@ const fetchHouseListService = async (params, loggedInUser) => {
             offset,
             limit,
             where: prepareWhereFilterForHouseAccess(loggedInUser, where, { ownerType, accessType }),
+            attributes: {
+                include: [
+                    [
+                        Sequelize.literal(`(
+                        SELECT ha.access_type 
+                        FROM house_access AS ha 
+                        WHERE ha.house_id = "House"."id" 
+                          AND ha.user_id = ${sequelize.escape(loggedInUser.id)}
+                        LIMIT 1
+                    )`),
+                        'accessType',
+                    ],
+                ],
+            },
+            raw: true,
+            nest: true,
         }),
         House.count({
             where: prepareWhereFilterForHouseAccess(loggedInUser, where, { ownerType, accessType }),
@@ -52,7 +68,12 @@ const fetchHouseListService = async (params, loggedInUser) => {
         }),
     ]);
 
-    return { housesList, houseCount };
+    const houseListWithAccessType = housesList.map((house) => ({
+        ...house,
+        accessType: getHouseAccessTypeFromQuery(house, loggedInUser),
+    }));
+
+    return { housesList: houseListWithAccessType, houseCount };
 };
 
 const createHouseService = async (payloads, loggedInUser) => {
@@ -133,10 +154,6 @@ const fetchHouseDetailsBySlugService = async (slug, loggedInUser) => {
     }
 
     const houseData = houseDetails.toJSON();
-    let userAccessToThisHouse =
-        Number(houseData.ownerId) === Number(loggedInUser.id)
-            ? HOUSE_ACCESS_TYPE.CREATOR
-            : loggedInUser.role;
 
     if ((get(houseData, 'accessType') ?? '').length !== 0) {
         delete houseData.accessCount;
@@ -145,7 +162,7 @@ const fetchHouseDetailsBySlugService = async (slug, loggedInUser) => {
 
     return {
         ...houseData,
-        accessType: get(houseData, 'accessType') ?? userAccessToThisHouse,
+        accessType: getHouseAccessTypeFromQuery(houseData, loggedInUser),
     };
 };
 
@@ -189,7 +206,7 @@ const updateHouseService = async (id, bodyData = {}, loggedInUser) => {
         houseDetails.floorCount = Number(floorCount);
     }
 
-    if (!!address && !compareHouseAddress(address)) {
+    if (!!address && !compareHouseAddress(address, houseDetails.address)) {
         updateLog.push(
             prepareDataForHouseEditTableRow(
                 id,
