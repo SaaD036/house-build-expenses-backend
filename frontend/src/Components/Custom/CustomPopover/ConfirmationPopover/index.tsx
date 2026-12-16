@@ -1,4 +1,5 @@
 import React from 'react';
+import WarningAmberIcon from '@mui/icons-material/WarningAmber';
 
 import CustomPopover from '..';
 
@@ -23,11 +24,15 @@ const ConfirmationPopover = (props: ConfirmationPopoverProps) => {
     };
 
     const renderPopoverHeader = () => {
-        if (typeof title !== 'string') {
-            return title || <b>Confirmation</b>;
-        }
+        const titleContent =
+            typeof title === 'string' || !title ? <b>{title || 'Confirmation'}</b> : title;
 
-        return <b>{title}</b>;
+        return (
+            <div className={styles.headerTitleWrapper}>
+                <WarningAmberIcon className={styles.warningIcon} />
+                {titleContent}
+            </div>
+        );
     };
 
     const renderConfirmationText = () => {
@@ -43,7 +48,7 @@ const ConfirmationPopover = (props: ConfirmationPopoverProps) => {
             return <div className={styles.confirmPopoverBodyText}>{confirmationMessage}</div>;
         }
 
-        return confirmationMessage;
+        return <div className={styles.confirmPopoverBodyText}>{confirmationMessage}</div>;
     };
 
     return (
@@ -53,31 +58,33 @@ const ConfirmationPopover = (props: ConfirmationPopoverProps) => {
             onClose={onClose}
             placement={placement}
             title={renderPopoverHeader()}
+            className={styles.confirmPopoverCard}
+            headerClassName={styles.confirmPopoverHeader}
             bodyClassname={styles.confirmPopoverBody}
         >
-            <div style={{ maxWidth: '250px' }}>
+            <div className={styles.confirmPopoverContent}>
                 {renderConfirmationText()}
-                <div className={`center ${styles.confirmPopoverButtonSection}`}>
-                    <div
+                <div className={styles.confirmPopoverButtonSection}>
+                    <button
+                        type="button"
                         className={`
-                            center
                             ${styles.confirmPopoverButton}
                             ${styles.confirmPopoverCancelButton}
                         `}
-                        onClick={onCancel ? onCancel : onClose}
+                        onClick={onCancel ?? onClose}
                     >
-                        CANCEL
-                    </div>
-                    <div
+                        Cancel
+                    </button>
+                    <button
+                        type="button"
                         className={`
-                            center
                             ${styles.confirmPopoverButton}
                             ${getConfirmButtonStyles()}
                         `}
                         onClick={onYes}
                     >
-                        {isDeletion ? 'DELETE' : 'CONTINUE'}
-                    </div>
+                        {isDeletion ? 'Delete' : 'Confirm'}
+                    </button>
                 </div>
             </div>
         </CustomPopover>
