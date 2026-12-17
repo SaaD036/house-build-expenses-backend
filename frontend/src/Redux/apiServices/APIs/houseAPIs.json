@@ -18,5 +18,9 @@
     "UPDATE_HOUSE": {
         "path": "/house/{houseId}",
         "method": "PUT"
+    },
+    "DELETE_HOUSE": {
+        "path": "/house/{houseId}",
+        "method": "DELETE"
     }
 }

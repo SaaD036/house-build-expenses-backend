@@ -10,39 +10,28 @@ import {
 
 import CustomMenu from '../../../Custom/CustomMenu';
 
-import { HouseType } from '../../../../Types/Houses';
-import { HouseTableActionColumnPropsType } from '../interfaces';
 import { createActionColumnMenuItem } from '../../../Custom/CustomTable/utilities';
+
+import { HouseTableActionColumnPropsType } from '../interfaces';
 
 const HouseTableActionColumn = (props: HouseTableActionColumnPropsType) => {
     const {
         selectedHouse,
         actionColumMenuAnchorEl,
         setActionColumMenuAnchorEl,
-        onEditHouse: onEditHouseProp,
+        onEditOptionClick,
+        onDeleteOptionClick,
     } = props;
 
-    const onEditHouse = (house: HouseType) => {
-        if (onEditHouseProp) {
-            onEditHouseProp(house);
-        }
-
-        setActionColumMenuAnchorEl(null);
-    };
-
-    const onDeleteHouse = (house: HouseType) => {
-        // Placeholder handler for Delete house
-    };
-
-    const onSeeHouseDetails = (house: HouseType) => {
+    const onSeeHouseDetails = () => {
         // Placeholder handler for See house details
     };
 
-    const onSeeHouseEditHistory = (house: HouseType) => {
+    const onSeeHouseEditHistory = () => {
         // Placeholder handler for See house edit history
     };
 
-    const onSeeHouseAccess = (house: HouseType) => {
+    const onSeeHouseAccess = () => {
         // Placeholder handler for See house access
     };
 
@@ -52,29 +41,30 @@ const HouseTableActionColumn = (props: HouseTableActionColumnPropsType) => {
 
     const getActionColumnMenuItems = () => {
         return [
-            createActionColumnMenuItem('edit_house', 'Edit house', EditIcon, () =>
-                onEditHouse(selectedHouse)
-            ),
-            createActionColumnMenuItem('delete_house', 'Delete house', DeleteIcon, () =>
-                onDeleteHouse(selectedHouse)
+            createActionColumnMenuItem('edit_house', 'Edit House', EditIcon, onEditOptionClick),
+            createActionColumnMenuItem(
+                'delete_house',
+                'Delete House',
+                DeleteIcon,
+                onDeleteOptionClick
             ),
             createActionColumnMenuItem(
                 'see_house_details',
-                'See house details',
+                'See House Details',
                 SeeDetailsIcon,
-                () => onSeeHouseDetails(selectedHouse)
+                () => onSeeHouseDetails()
             ),
             createActionColumnMenuItem(
                 'see_house_edit_history',
-                'See house edit history',
+                'See House Edit History',
                 EditHistoryIcon,
-                () => onSeeHouseEditHistory(selectedHouse)
+                () => onSeeHouseEditHistory()
             ),
             createActionColumnMenuItem(
                 'see_house_access',
-                'See house access',
+                'See House Access',
                 HouseAccessIcon,
-                () => onSeeHouseAccess(selectedHouse)
+                () => onSeeHouseAccess()
             ),
         ];
     };

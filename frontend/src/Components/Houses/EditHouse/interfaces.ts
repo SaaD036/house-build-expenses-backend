@@ -4,7 +4,7 @@ import { CreateHouseFormValueType } from '../CreateHouse/constants';
 export interface EditHouseProps {
     houseSlug: string;
     houseDetails?: HouseType | null;
-    onEditSuccess: () => void;
+    onEditSuccess: () => Promise<void>;
     onEditUnsuccess: () => void;
     fetchHouseDetails: (houseSlug: string) => Promise<void>;
     updateHouseAction: (

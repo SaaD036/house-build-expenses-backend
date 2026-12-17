@@ -17,7 +17,7 @@ import { HOUSE_TABLE_COLUMNS } from './constants';
 import styles from './styles.module.css';
 
 const HouseTable = (props: HouseTablePropsType) => {
-    const { houses } = props;
+    const { houses, loadHouseData } = props;
 
     const [selectedHouse, setSelectedHouse] = useState<HouseType | null>(null);
     const [actionColumMenuAnchorEl, setActionColumMenuAnchorEl] = useState<null | HTMLElement>(
@@ -51,6 +51,7 @@ const HouseTable = (props: HouseTablePropsType) => {
             {selectedHouse && (
                 <HouseTablePopers
                     selectedHouse={selectedHouse}
+                    loadHouseData={loadHouseData}
                     setSelectedHouse={setSelectedHouse}
                     actionColumMenuAnchorEl={actionColumMenuAnchorEl}
                     setActionColumMenuAnchorEl={setActionColumMenuAnchorEl}
@@ -59,7 +60,7 @@ const HouseTable = (props: HouseTablePropsType) => {
             <CustomTable
                 columns={HOUSE_TABLE_COLUMNS}
                 rowData={getHouseTableRowData(houses, renderOpenColumnItems, getActionColumnItem)}
-                loadTableData={async () => {}}
+                loadTableData={loadHouseData}
                 showRefreshButton
                 sort={{
                     sortData: houseSortData,

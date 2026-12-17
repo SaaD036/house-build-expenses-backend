@@ -2,6 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { connect } from 'react-redux';
 import { FormikHelpers } from 'formik';
 
+import { Box } from '@mui/material';
+
+import CustomErrorMessage from '../../Custom/CustomErrorMessage';
 import ButtonSection from '../../Custom/CustomButton/ButtonSection';
 import ShimmerLoader from '../../Custom/CustomLoadingItems/ShimmerLoader';
 
@@ -11,16 +14,16 @@ import FormNumberInput from '../../Custom/Form/FormComponent/FormNumberInput';
 import FormRichTextEditor from '../../Custom/Form/FormComponent/FormRichTextEditor';
 import FormImageUploader from '../../Custom/Form/FormComponent/FormImageUploader';
 
+import { hasContributorLevelAccessToHouse } from '../../../Utilities/Houses/HouseAccess';
 import { fetchHouseDetails, updateHouseAction } from '../../../Redux/actions/houseAction';
-import { ReducerStateType } from '../../../Redux/reducers';
-import { CREATE_HOUSE_FORM_VALIDATOR, CreateHouseFormValueType } from '../CreateHouse/constants';
+
 import { EditHouseProps } from './interfaces';
+import { ReducerStateType } from '../../../Redux/reducers';
+
+import { UserRole } from '../../../Constants/Users';
+import { CREATE_HOUSE_FORM_VALIDATOR, CreateHouseFormValueType } from '../CreateHouse/constants';
 
 import styles from './styles.module.css';
-import { hasContributorLevelAccessToHouse } from '../../../Utilities/Houses/HouseAccess';
-import { UserRole } from '../../../Constants/Users';
-import CustomErrorMessage from '../../Custom/CustomErrorMessage';
-import { Box } from '@mui/material';
 
 export const EditHouse: React.FC<EditHouseProps> = ({
     houseSlug,
@@ -31,7 +34,6 @@ export const EditHouse: React.FC<EditHouseProps> = ({
     onEditUnsuccess,
 }) => {
     const [isLoading, setIsLoading] = useState<boolean>(true);
-    const house = houseDetails;
 
     const initialValues: CreateHouseFormValueType = {
         title: houseDetails?.name || '',
@@ -48,24 +50,28 @@ export const EditHouse: React.FC<EditHouseProps> = ({
         editHouseFormData: CreateHouseFormValueType,
         formikHelpers: FormikHelpers<object>
     ) => {
-        if (!house?.id) {
+        if (!houseDetails?.id) {
             return;
         }
 
         formikHelpers.setSubmitting(true);
+        setIsLoading(true);
 
         try {
-            const isSuccess = await updateHouseAction(house.id, editHouseFormData);
+            const isSuccess = await updateHouseAction(houseDetails.id, editHouseFormData);
             formikHelpers.setSubmitting(false);
 
             if (isSuccess) {
-                onEditSuccess?.();
+                await onEditSuccess();
             } else {
-                onEditUnsuccess?.();
+                onEditUnsuccess();
             }
+
+            setIsLoading(false);
         } catch (error) {
             formikHelpers.setSubmitting(false);
-            onEditUnsuccess?.();
+            onEditUnsuccess();
+            setIsLoading(false);
         }
     };
 

@@ -15,6 +15,7 @@ export type SeeHousePropsType = {
 export type HouseTablePropsType = {
     houses: HouseType[];
     houseTypes: 'your_created' | 'shared' | 'requested';
+    loadHouseData: (filters: any) => Promise<void>;
 };
 
 export type HouseCardPropsType = {

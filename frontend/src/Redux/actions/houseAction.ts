@@ -256,3 +256,47 @@ export const updateHouseAction =
             return false;
         }
     };
+
+export const deleteHouseAction =
+    (houseId: number | string) =>
+    async (dispatch: DispatchType): Promise<boolean> => {
+        try {
+            const { UNAUTHENTICATED, UNAUTHORIZED, NOT_FOUND } = HTTP_STATUS_CODE;
+            const { path, method } = houseAPIs.DELETE_HOUSE;
+
+            const { status, data } = await callAxiosAPI({
+                url: buildURL(path, { houseId }),
+                method: method as Method,
+            });
+
+            if (status === UNAUTHENTICATED || status === UNAUTHORIZED) {
+                throw new ValidationError('You can not delete this house');
+            }
+
+            if (status === NOT_FOUND) {
+                throw new ValidationError('House is not found');
+            }
+
+            const { success, message } = data || {};
+
+            if (!success || status >= 400) {
+                throw new ValidationError(message || 'House can not be deleted');
+            }
+
+            initiateToast({
+                type: 'success',
+                message,
+            });
+
+            return true;
+        } catch (error) {
+            if (error instanceof Error) {
+                initiateToast({
+                    type: 'error',
+                    message: error.message.toString(),
+                });
+            }
+
+            return false;
+        }
+    };
