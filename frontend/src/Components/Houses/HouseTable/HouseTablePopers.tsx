@@ -4,6 +4,7 @@ import { connect } from 'react-redux';
 import Box from '@mui/material/Box';
 
 import EditHouse from '../EditHouse';
+import HouseModal from '../HouseModal';
 import CustomModal from '../../Custom/CustomModal';
 import ConfirmationPopover from '../../Custom/CustomPopover/ConfirmationPopover';
 import TabComponentLoader from '../../Custom/CustomLoadingItems/TabComponentLoader';
@@ -11,6 +12,9 @@ import HouseTableActionColumn from './HouseTableActionColumn';
 
 import { deleteHouseAction } from '../../../Redux/actions/houseAction';
 
+import { HOUSE_MODAL_TAB } from '../../../Constants/Houses';
+
+import { HouseModalTabKeyType } from '../HouseModal/interfaces';
 import { HouseTablePopersPropsType } from './interfaces';
 
 import styles from './styles.module.css';
@@ -26,12 +30,18 @@ const HouseTablePopers = (props: HouseTablePopersPropsType) => {
     } = props;
 
     const [isEditModalOpen, setIsEditModalOpen] = useState<boolean>(false);
+    const [houseModalTabKey, setHouseModalTabKey] = useState<HouseModalTabKeyType>();
     const [deletePopoverAnchorEl, setDeletePopoverAnchorEl] = useState<HTMLElement | null>(null);
     const [isDeleting, setIsDeleting] = useState<boolean>(false);
 
     const onCloseEditModal = async () => {
         await loadHouseData({});
         setIsEditModalOpen(false);
+        setSelectedHouse(null);
+    };
+
+    const onCloseHouseModal = () => {
+        setHouseModalTabKey(undefined);
         setSelectedHouse(null);
     };
 
@@ -63,6 +73,11 @@ const HouseTablePopers = (props: HouseTablePopersPropsType) => {
                 setActionColumMenuAnchorEl={setActionColumMenuAnchorEl}
                 onEditOptionClick={() => setIsEditModalOpen(true)}
                 onDeleteOptionClick={() => setDeletePopoverAnchorEl(actionColumMenuAnchorEl)}
+                onSeeDetailsOptionClick={() => setHouseModalTabKey(HOUSE_MODAL_TAB.DETAILS.key)}
+                onSeeEditHistoryOptionClick={() =>
+                    setHouseModalTabKey(HOUSE_MODAL_TAB.EDIT_HISTORY.key)
+                }
+                onSeeAccessOptionClick={() => setHouseModalTabKey(HOUSE_MODAL_TAB.ACCESS_LIST.key)}
             />
             {isDeleting && <TabComponentLoader />}
             {selectedHouse && (
@@ -80,6 +95,11 @@ const HouseTablePopers = (props: HouseTablePopersPropsType) => {
                             />
                         </Box>
                     </CustomModal>
+                    <HouseModal
+                        house={selectedHouse}
+                        houseModalTabKey={houseModalTabKey}
+                        onCloseModal={onCloseHouseModal}
+                    />
                     <ConfirmationPopover
                         id={`delete-house-confirmation-${selectedHouse.id}`}
                         title="Delete House"
