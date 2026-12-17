@@ -19,6 +19,7 @@ const HouseTablePopers = (props: HouseTablePopersPropsType) => {
     const {
         selectedHouse,
         setSelectedHouse,
+        loadHouseData,
         actionColumMenuAnchorEl,
         setActionColumMenuAnchorEl,
         deleteHouseAction,
@@ -28,7 +29,8 @@ const HouseTablePopers = (props: HouseTablePopersPropsType) => {
     const [deletePopoverAnchorEl, setDeletePopoverAnchorEl] = useState<HTMLElement | null>(null);
     const [isDeleting, setIsDeleting] = useState<boolean>(false);
 
-    const onCloseEditModal = () => {
+    const onCloseEditModal = async () => {
+        await loadHouseData({});
         setIsEditModalOpen(false);
         setSelectedHouse(null);
     };
@@ -46,6 +48,7 @@ const HouseTablePopers = (props: HouseTablePopersPropsType) => {
 
             try {
                 await deleteHouseAction(selectedHouse.id);
+                await loadHouseData({});
             } finally {
                 setIsDeleting(false);
             }

@@ -62,7 +62,7 @@ export const EditHouse: React.FC<EditHouseProps> = ({
             formikHelpers.setSubmitting(false);
 
             if (isSuccess) {
-                onEditSuccess();
+                await onEditSuccess();
             } else {
                 onEditUnsuccess();
             }

@@ -32,7 +32,7 @@ const SeeHouses = (props: SeeHousePropsType) => {
     const loadHouseData = useCallback(
         async (filters: any) => {
             setLoading(true);
-            await fetchHouseList({ ...filters });
+            await fetchHouseList({ page: currentPage, limit: housesPerPage, ...filters });
             setLoading(false);
         },
         [setLoading, fetchHouseList]
@@ -51,9 +51,17 @@ const SeeHouses = (props: SeeHousePropsType) => {
             {loading && <TabComponentLoader />}
             <SwitchViewButtonSectionContainer title={cardContainerTitle} />
             {currentView === Views.CARD ? (
-                <HouseCardList houses={houseList ?? []} houseTypes={houseTypes} />
+                <HouseCardList
+                    houses={houseList ?? []}
+                    houseTypes={houseTypes}
+                    loadHouseData={loadHouseData}
+                />
             ) : (
-                <HouseTable houses={houseList ?? []} houseTypes={houseTypes} />
+                <HouseTable
+                    houses={houseList ?? []}
+                    houseTypes={houseTypes}
+                    loadHouseData={loadHouseData}
+                />
             )}
             <CustomPagination
                 page={currentPage}

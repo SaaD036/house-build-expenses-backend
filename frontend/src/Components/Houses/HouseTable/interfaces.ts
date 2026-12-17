@@ -7,6 +7,7 @@ export type HouseTablePopersPropsType = {
     setActionColumMenuAnchorEl: (el: HTMLElement | null) => void;
     onEditHouse?: (house: HouseType) => void;
     onDeleteHouse?: (house: HouseType) => void;
+    loadHouseData: (filters: any) => Promise<void>;
     onSeeHouseDetails?: (house: HouseType) => void;
     onSeeHouseEditHistory?: (house: HouseType) => void;
     onSeeHouseAccess?: (house: HouseType) => void;
