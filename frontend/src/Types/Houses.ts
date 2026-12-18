@@ -1,5 +1,6 @@
 import { UserRoleType, UserType } from './Users';
 import { HOUSE_ACCESS_TYPE } from '../Constants/Houses';
+import { MultiTabModalTabItemType } from '../Components/Custom/CustomModal/MultiTabModal/interfaces';
 
 export type HouseAccessForLoggedInUserType =
     | Extract<UserRoleType, 'admin' | 'visitor' | 'user'>
@@ -28,3 +29,10 @@ export type HouseType = {
     description: string | null;
     image: string | null;
 };
+
+export type HouseModalTabType = Record<
+    string,
+    MultiTabModalTabItemType & {
+        role: Extract<HouseAccessForLoggedInUserType, 'creator' | 'contributor' | 'viewer'>;
+    }
+>;

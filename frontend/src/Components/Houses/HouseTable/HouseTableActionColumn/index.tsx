@@ -21,18 +21,24 @@ const HouseTableActionColumn = (props: HouseTableActionColumnPropsType) => {
         setActionColumMenuAnchorEl,
         onEditOptionClick,
         onDeleteOptionClick,
+        onSeeDetailsOptionClick,
+        onSeeEditHistoryOptionClick,
+        onSeeAccessOptionClick,
     } = props;
 
     const onSeeHouseDetails = () => {
-        // Placeholder handler for See house details
+        onActionColumnMenuClose();
+        onSeeDetailsOptionClick?.();
     };
 
     const onSeeHouseEditHistory = () => {
-        // Placeholder handler for See house edit history
+        onActionColumnMenuClose();
+        onSeeEditHistoryOptionClick?.();
     };
 
     const onSeeHouseAccess = () => {
-        // Placeholder handler for See house access
+        onActionColumnMenuClose();
+        onSeeAccessOptionClick?.();
     };
 
     const onActionColumnMenuClose = () => {

@@ -35,7 +35,7 @@ const SeeHouses = (props: SeeHousePropsType) => {
             await fetchHouseList({ page: currentPage, limit: housesPerPage, ...filters });
             setLoading(false);
         },
-        [setLoading, fetchHouseList]
+        [currentPage, housesPerPage, setLoading, fetchHouseList]
     );
 
     useEffect(() => {

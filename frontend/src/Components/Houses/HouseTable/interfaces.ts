@@ -20,4 +20,7 @@ export type HouseTableActionColumnPropsType = {
     setActionColumMenuAnchorEl: (el: HTMLElement | null) => void;
     onEditOptionClick: () => void;
     onDeleteOptionClick: () => void;
+    onSeeDetailsOptionClick?: () => void;
+    onSeeEditHistoryOptionClick?: () => void;
+    onSeeAccessOptionClick?: () => void;
 };

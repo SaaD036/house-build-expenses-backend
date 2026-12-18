@@ -5,8 +5,8 @@ import ExpenseEditHistory from '../ExpenseEditHistory';
 import ExpenseModalDetails from './ExpenseModalDetails';
 import MultiTabModal from '../../Custom/CustomModal/MultiTabModal';
 
-import { getTabItems } from './utilities';
 import { getUserFromToken } from '../../../Utilities/Users/UserToken';
+import { getMultiTabModalTabItemsForHouseResource } from '../../../Utilities/Houses';
 
 import { ExpenseModalPropType, ExpenseModalTabKeyType } from './interfaces';
 
@@ -47,7 +47,11 @@ const ExpenseModal = ({
             open
             title="Expense Details"
             onClose={onCloseModal}
-            tabs={getTabItems(house, getTabContent)}
+            tabs={getMultiTabModalTabItemsForHouseResource(
+                house,
+                Object.values(EXPENSE_MODAL_TAB),
+                getTabContent
+            )}
             defaultTabId={expenseModalTabKey || ''}
         />
     );
