@@ -9,7 +9,7 @@ import HousePageComponent from '../../Components/Houses/HousePageComponent';
 
 import { HOUSES_PAGE_TABS_VALUES, HOUSE_PAGE_TABS } from './constants';
 import { getUserFromToken } from '../../Utilities/Users/UserToken';
-import { AdminRoleArray, UserRole } from '../../Constants/Users';
+import { AdminRoleArray } from '../../Constants/Users';
 
 const HOME_PAGE_TITLE = 'HBE';
 
