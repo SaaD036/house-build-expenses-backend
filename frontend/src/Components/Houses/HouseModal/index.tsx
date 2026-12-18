@@ -2,15 +2,12 @@ import React from 'react';
 
 import MultiTabModal from '../../Custom/CustomModal/MultiTabModal';
 
-import { getTabItems } from './utilities';
+import { getMultiTabModalTabItemsForHouseResource } from '../../../Utilities/Houses';
+
 import { HouseModalPropType, HouseModalTabKeyType } from './interfaces';
 import { HOUSE_MODAL_TAB } from '../../../Constants/Houses';
 
-const HouseModal = ({
-    house,
-    houseModalTabKey,
-    onCloseModal,
-}: HouseModalPropType) => {
+const HouseModal = ({ house, houseModalTabKey, onCloseModal }: HouseModalPropType) => {
     const getTabContent = (tabKey: HouseModalTabKeyType): React.ReactNode => {
         if (tabKey === HOUSE_MODAL_TAB.DETAILS.key) {
             return <div>This is house details</div>;
@@ -36,7 +33,11 @@ const HouseModal = ({
             open
             title="House Details"
             onClose={onCloseModal}
-            tabs={getTabItems(house, getTabContent)}
+            tabs={getMultiTabModalTabItemsForHouseResource(
+                house,
+                Object.values(HOUSE_MODAL_TAB),
+                getTabContent
+            )}
             defaultTabId={houseModalTabKey || ''}
         />
     );
