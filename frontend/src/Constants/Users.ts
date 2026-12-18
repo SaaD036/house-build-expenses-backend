@@ -4,7 +4,7 @@ export const UserRole = {
     VISITOR: 'visitor',
 } as const;
 
-export const AdminRoleArray = [UserRole.ADMIN, UserRole.VISITOR];
+export const AdminRoleArray: string[] = [UserRole.ADMIN, UserRole.VISITOR];
 
 export const UserAccountStatus = {
     ACTIVE: 'active',

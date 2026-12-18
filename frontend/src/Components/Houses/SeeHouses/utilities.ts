@@ -10,7 +10,7 @@ export const getNoHouseWarningText = (houseTypes: string) => {
         if (houseTypes === 'shared') {
             return {
                 cardContainerTitle: 'Shared Houses',
-                noHouseMessage: 'No hause is shared with you',
+                noHouseMessage: 'No house is shared with you',
             };
         }
 
