@@ -30,12 +30,25 @@ const SeeHouses = (props: SeeHousePropsType) => {
     );
 
     const loadHouseData = useCallback(
-        async (filters: any) => {
+        async (filters?: any) => {
             setLoading(true);
-            await fetchHouseList({ page: currentPage, limit: housesPerPage, ...filters });
+
+            let ownerType: string | undefined;
+            if (houseTypes === 'your_created') {
+                ownerType = 'owned';
+            } else if (houseTypes === 'shared') {
+                ownerType = 'shared';
+            }
+
+            await fetchHouseList({
+                page: currentPage,
+                limit: housesPerPage,
+                ...(ownerType ? { ownerType } : {}),
+                ...filters,
+            });
             setLoading(false);
         },
-        [currentPage, housesPerPage, setLoading, fetchHouseList]
+        [currentPage, housesPerPage, houseTypes, setLoading, fetchHouseList]
     );
 
     useEffect(() => {
