@@ -18,12 +18,6 @@ const ExpenseModalDetails = (props: ExpenseModalDetailsPropType) => {
 
     const [isLoading, setIsLoading] = useState<boolean>(false);
 
-    const loadExpenseData = async () => {
-        setIsLoading(true);
-        getSingleExpense(house?.id, expenseId);
-        setIsLoading(false);
-    };
-
     const renderInfoSection = () => {
         if (expense === null) {
             return <></>;
@@ -78,9 +72,14 @@ const ExpenseModalDetails = (props: ExpenseModalDetailsPropType) => {
     };
 
     useEffect(() => {
+        const loadExpenseData = async () => {
+            setIsLoading(true);
+            getSingleExpense(house?.id, expenseId);
+            setIsLoading(false);
+        };
+
         loadExpenseData();
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []);
+    }, [getSingleExpense, house?.id, expenseId]);
 
     if (expense === null) {
         return <CustomNotFound iconSize={80} title="No expense found" />;
