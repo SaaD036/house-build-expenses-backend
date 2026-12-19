@@ -4,8 +4,10 @@ import { Box, Typography } from '@mui/material';
 
 import HouseAddressRow from '../HouseAddressRow';
 import CustomNotFound from '../../Custom/CustomNotFound';
+import CustomKeyValueDisplay from '../../Custom/CustomKeyValueDisplay';
 
 import { formatDate } from '../../../Utilities/Date';
+import { prepareKeyValuePairForRow } from '../../Custom/CustomKeyValueDisplay/utilities';
 
 import styles from './styles.module.css';
 import { HouseModalDetailsPropsType } from './interfaces';
@@ -61,28 +63,23 @@ const HouseModalDetails = ({ house }: HouseModalDetailsPropsType) => {
                     {ownerName}
                 </Typography>
             </Box>
-
-            {/* Other Info */}
             <Box sx={{ marginTop: '30px' }}>
                 <Typography variant="subtitle1" className={styles.sectionTitle}>
                     Other Info
                 </Typography>
-                <Box className={styles.metaSection} sx={{ marginTop: '8px' }}>
-                    <Typography variant="body2" className={styles.metaRow}>
-                        <span className={`text-normal ${styles.label}`}>Floor count:</span>
-                        <span>{house.floorCount ?? '-'}</span>
-                    </Typography>
-                    <Typography variant="body2" className={styles.metaRow}>
-                        <span className={`text-normal ${styles.label}`}>Created at:</span>
-                        <span>{formatDate(house.createdAt, 'm-full-dy-numeric')}</span>
-                    </Typography>
-                    <Typography variant="body2" className={styles.metaRow}>
-                        <span className={`text-normal ${styles.label}`}>Total edited:</span>
-                        <span>
-                            {editCount} time{editCount !== 1 ? 's' : ''}
-                        </span>
-                    </Typography>
-                </Box>
+                <CustomKeyValueDisplay
+                    keyValueData={[
+                        prepareKeyValuePairForRow('Floor count', `${house.floorCount ?? '-'}`),
+                        prepareKeyValuePairForRow(
+                            'Created at',
+                            formatDate(house.createdAt, 'm-full-dy-numeric')
+                        ),
+                        prepareKeyValuePairForRow(
+                            'Total edit count',
+                            `${editCount} time${editCount !== 1 ? 's' : ''}`
+                        ),
+                    ]}
+                />
             </Box>
         </Box>
     );
