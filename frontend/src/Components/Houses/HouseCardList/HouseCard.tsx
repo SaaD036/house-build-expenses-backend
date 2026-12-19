@@ -10,6 +10,7 @@ import { formatDate } from '../../../Utilities/Date';
 
 import styles from './styles.module.css';
 import { HouseCardPropsType } from '../interfaces';
+import HouseAddressRow from '../HouseAddressRow';
 
 const HouseCard = (props: HouseCardPropsType) => {
     const { house } = props;
@@ -48,57 +49,33 @@ const HouseCard = (props: HouseCardPropsType) => {
         );
     };
 
-    const renderAddressSection = () => {
-        const { area, upazilla, district, addressLine } = house.address;
-
-        return (
-            <Typography variant="body2" style={{ marginTop: '15px' }}>
-                <div className={styles.cardBodyItemSectionTitle}>Address</div>
-                <Box className="key-value-layout" style={{ marginTop: '5px' }}>
-                    <Typography variant="body2" className="key-value-row">
-                        <span className={'text-normal key-value-label'}>Address Line</span>
-                        <span>{addressLine}</span>
-                    </Typography>
-                    <Typography variant="body2" className="key-value-row">
-                        <span className={'text-normal key-value-label'}>Area</span>
-                        <span>{area}</span>
-                    </Typography>
-                    <Typography variant="body2" className="key-value-row">
-                        <span className={'text-normal key-value-label'}>Upazilla</span>
-                        <span>{upazilla}</span>
-                    </Typography>
-                    <Typography variant="body2" className="key-value-row">
-                        <span className={'text-normal key-value-label'}>District</span>
-                        <span>{district}</span>
-                    </Typography>
-                </Box>
-            </Typography>
-        );
-    };
-
     const renderDescriptionSection = () => {
-        const plainDescription = house.description
-            ? house.description.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()
-            : '';
+        const { address, description } = house;
 
         return (
-            <Box style={{ marginTop: '15px' }}>
-                <div className={styles.cardBodyItemSectionTitle}>Description</div>
-                <Typography
-                    variant="body2"
-                    color={plainDescription ? 'text.secondary' : 'text.disabled'}
-                    sx={{
-                        marginTop: '5px',
-                        display: '-webkit-box',
-                        WebkitLineClamp: 2,
-                        WebkitBoxOrient: 'vertical',
-                        overflow: 'hidden',
-                        fontStyle: plainDescription ? 'normal' : 'italic',
-                    }}
-                >
-                    {plainDescription || 'No description provided'}
+            <>
+                <Box style={{ marginTop: '15px' }}>
+                    <div className={styles.cardBodyItemSectionTitle}>Description</div>
+                    <Typography
+                        variant="body2"
+                        color={description ? 'text.secondary' : 'text.disabled'}
+                        sx={{
+                            marginTop: '5px',
+                            display: '-webkit-box',
+                            WebkitLineClamp: 2,
+                            WebkitBoxOrient: 'vertical',
+                            overflow: 'hidden',
+                        }}
+                        dangerouslySetInnerHTML={{
+                            __html: description ?? 'No description provided',
+                        }}
+                    />
+                </Box>
+                <Typography variant="body2" style={{ marginTop: '15px' }}>
+                    <div className={styles.cardBodyItemSectionTitle}>Address</div>
+                    <HouseAddressRow houseAddress={address} />
                 </Typography>
-            </Box>
+            </>
         );
     };
 
@@ -114,7 +91,6 @@ const HouseCard = (props: HouseCardPropsType) => {
                     </span>
                 </Typography>
                 {renderDescriptionSection()}
-                {renderAddressSection()}
                 {renderCardFooterSection()}
                 <Typography variant="caption" className={styles.lastUpdatedText}>
                     Last updated: {formatDate(house.updatedAt, 'm-full-dy-numeric')}

@@ -2,20 +2,22 @@ import React from 'react';
 
 import { Box, Typography } from '@mui/material';
 
+import HouseAddressRow from '../HouseAddressRow';
 import CustomNotFound from '../../Custom/CustomNotFound';
+
+import { formatDate } from '../../../Utilities/Date';
 
 import styles from './styles.module.css';
 import { HouseModalDetailsPropsType } from './interfaces';
-import { formatDate } from '../../../Utilities/Date';
 
 const HouseModalDetails = ({ house }: HouseModalDetailsPropsType) => {
-    const ownerName =
-        `${house?.owner?.firstName || ''} ${house?.owner?.lastName || ''}`.trim() || 'Unknown';
-    const editCount = (house as any)?.houseEditHistory?.length ?? 0;
-
     if (!house) {
         return <CustomNotFound iconSize={80} title="No house found" />;
     }
+
+    const ownerName =
+        `${house.owner?.firstName || ''} ${house.owner?.lastName || ''}`.trim() || 'Unknown';
+    const editCount = (house as any)?.houseEditHistory?.length ?? 0;
 
     return (
         <Box className={styles.container}>
@@ -23,68 +25,49 @@ const HouseModalDetails = ({ house }: HouseModalDetailsPropsType) => {
                 {house.name || 'Untitled House'}
             </Typography>
             {house.image ? (
-                <Box className={styles.imageContainer}>
+                <Box className={styles.imageContainer} sx={{ marginTop: '20px' }}>
                     <img src={house.image} alt={house.name} className={styles.image} />
                 </Box>
             ) : (
-                <Box className={styles.imagePlaceholder}>
+                <Box className={styles.imagePlaceholder} sx={{ marginTop: '20px' }}>
                     <Typography variant="body2" className="text-normal" color="text.secondary">
                         Image
                     </Typography>
                 </Box>
             )}
-            <Box className={styles.section}>
-                <Typography variant="subtitle1" className={`text ${styles.sectionTitle}`}>
+            <Box sx={{ marginTop: '30px' }}>
+                <Typography variant="subtitle1" className={styles.sectionTitle}>
                     House Description
                 </Typography>
                 <Typography
                     variant="body1"
                     className={`text-normal ${styles.detailsDescription}`}
-                    color={house.description ? 'text.secondary' : 'text.disabled'}
-                    sx={{
-                        fontStyle: house.description ? 'normal' : 'italic',
-                    }}
                     dangerouslySetInnerHTML={{
-                        __html: house.description || 'No description provided',
+                        __html: house.description ?? 'No house description available',
                     }}
                 />
             </Box>
-            <Box className={styles.section}>
-                <Typography variant="subtitle1" className={`text ${styles.sectionTitle}`}>
+            <Box sx={{ marginTop: '30px' }}>
+                <Typography variant="subtitle1" className={styles.sectionTitle}>
                     Address
                 </Typography>
-                <Box className={styles.metaSection}>
-                    <Typography variant="body2" className={styles.metaRow}>
-                        <span className={`text-normal ${styles.label}`}>Address Line:</span>
-                        <span>{house.address?.addressLine || '-'}</span>
-                    </Typography>
-                    <Typography variant="body2" className={styles.metaRow}>
-                        <span className={`text-normal ${styles.label}`}>Area:</span>
-                        <span>{house.address?.area || '-'}</span>
-                    </Typography>
-                    <Typography variant="body2" className={styles.metaRow}>
-                        <span className={`text-normal ${styles.label}`}>Upazilla:</span>
-                        <span>{house.address?.upazilla || '-'}</span>
-                    </Typography>
-                    <Typography variant="body2" className={styles.metaRow}>
-                        <span className={`text-normal ${styles.label}`}>District:</span>
-                        <span>{house.address?.district || '-'}</span>
-                    </Typography>
-                </Box>
+                <HouseAddressRow houseAddress={house.address} />
             </Box>
-            <Box className={styles.section}>
-                <Typography variant="subtitle1" className={`text ${styles.sectionTitle}`}>
+            <Box sx={{ marginTop: '30px' }}>
+                <Typography variant="subtitle1" className={styles.sectionTitle}>
                     Owner
                 </Typography>
                 <Typography variant="body2" className={`text-normal ${styles.detailsDescription}`}>
                     {ownerName}
                 </Typography>
             </Box>
-            <Box className={styles.section}>
-                <Typography variant="subtitle1" className={`text ${styles.sectionTitle}`}>
+
+            {/* Other Info */}
+            <Box sx={{ marginTop: '30px' }}>
+                <Typography variant="subtitle1" className={styles.sectionTitle}>
                     Other Info
                 </Typography>
-                <Box className={styles.metaSection}>
+                <Box className={styles.metaSection} sx={{ marginTop: '8px' }}>
                     <Typography variant="body2" className={styles.metaRow}>
                         <span className={`text-normal ${styles.label}`}>Floor count:</span>
                         <span>{house.floorCount ?? '-'}</span>
