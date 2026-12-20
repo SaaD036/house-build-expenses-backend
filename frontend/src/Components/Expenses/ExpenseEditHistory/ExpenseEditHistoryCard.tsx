@@ -1,7 +1,10 @@
 import React from 'react';
 import { Typography, Box } from '@mui/material';
 
+import CustomKeyValueDisplay from '../../Custom/CustomKeyValueDisplay';
+
 import { formatDate } from '../../../Utilities/Date';
+import { prepareKeyValuePairForRow } from '../../Custom/CustomKeyValueDisplay/utilities';
 
 import styles from './styles.module.css';
 import { ExpenseEditHistoryCardPropTypes } from './interfaces';
@@ -14,28 +17,18 @@ const ExpenseEditHistoryCard = (props: ExpenseEditHistoryCardPropTypes) => {
             <Typography variant="h5" component="h2" className={`text ${styles.historyItemTitle}`}>
                 Action Taken: {actionName}
             </Typography>
-            <Box className={styles.metaSection}>
-                <Typography variant="body2" className={styles.metaRow}>
-                    <span className={styles.label}>Action field:</span>
-                    <span>{field}</span>
-                </Typography>
-                <Typography variant="body2" className={`text-normal ${styles.metaRow}`}>
-                    <span className={styles.label}>Action By:</span>
-                    <span>{actionByName}</span>
-                </Typography>
-                <Typography variant="body2" className={`text-normal ${styles.metaRow}`}>
-                    <span className={styles.label}>Action At:</span>
-                    <span>{formatDate(actionAt, 'm-full-dy-numeric')}</span>
-                </Typography>
-                <Typography variant="body2" className={`text-normal ${styles.metaRow}`}>
-                    <span className={styles.label}>New Value:</span>
-                    <span>{newValue}</span>
-                </Typography>
-                <Typography variant="body2" className={`text-normal ${styles.metaRow}`}>
-                    <span className={styles.label}>Old Value:</span>
-                    <span>{oldValue}</span>
-                </Typography>
-            </Box>
+            <CustomKeyValueDisplay
+                keyValueData={[
+                    prepareKeyValuePairForRow('Action field', field),
+                    prepareKeyValuePairForRow('Action By', actionByName),
+                    prepareKeyValuePairForRow(
+                        'Action At',
+                        formatDate(actionAt, 'm-full-dy-numeric')
+                    ),
+                    prepareKeyValuePairForRow('New Value', newValue),
+                    prepareKeyValuePairForRow('Old Value', oldValue),
+                ]}
+            />
         </Box>
     );
 };

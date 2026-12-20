@@ -29,7 +29,7 @@ const ExpenseEditHistory = (props: ExpenseEditHistoryPropTypes) => {
 
         return history.map((history) => (
             <ExpenseEditHistoryCard
-                key={'sdmnvkn'}
+                key={`${history.task_at.toISOString()}`}
                 actionName={history.task_type}
                 actionAt={history.task_at}
                 actionByName={`${history.updater.firstName} ${history.updater.lastName}`}
