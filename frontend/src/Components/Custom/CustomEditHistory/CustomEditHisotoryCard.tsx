@@ -7,9 +7,9 @@ import { formatDate } from '../../../Utilities/Date';
 import { prepareKeyValuePairForRow } from '../../Custom/CustomKeyValueDisplay/utilities';
 
 import styles from './styles.module.css';
-import { ExpenseEditHistoryCardPropTypes } from './interfaces';
+import { CustomEditHisotoryCardPropsType } from './interfaces';
 
-const ExpenseEditHistoryCard = (props: ExpenseEditHistoryCardPropTypes) => {
+const CustomEditHisotoryCard = (props: CustomEditHisotoryCardPropsType) => {
     const { actionName, field, actionByName, actionAt, newValue, oldValue } = props;
 
     return (
@@ -33,4 +33,4 @@ const ExpenseEditHistoryCard = (props: ExpenseEditHistoryCardPropTypes) => {
     );
 };
 
-export default ExpenseEditHistoryCard;
+export default CustomEditHisotoryCard;
