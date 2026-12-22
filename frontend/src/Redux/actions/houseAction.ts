@@ -14,13 +14,14 @@ import {
     FETCH_HOUSE_DETAILS_ERROR,
     FETCH_CREATED_HOUSE_COUNT,
     CREATE_HOUSE,
+    FETCH_HOUSE_EDIT_HISTORY,
 } from '../types/houses';
 
 import { HTTP_STATUS_CODE } from '../../Constants/HTTP';
 import houseAPIs from '../apiServices/APIs/houseAPIs.json';
 import ValidationError from '../../ErrorHandlers/ValidationError';
 
-import { HouseType } from '../../Types/Houses';
+import { HouseEditHistoryType, HouseType } from '../../Types/Houses';
 import { HouseReducerStateType } from '../reducers/reducerDataType';
 import { CreateHouseFormValueType } from '../../Components/Houses/CreateHouse/constants';
 
@@ -298,5 +299,70 @@ export const deleteHouseAction =
             }
 
             return false;
+        }
+    };
+
+export const fetchHouseEditHistoryAction =
+    (houseId: string | number, filters = {}) =>
+    async (dispatch: DispatchType) => {
+        try {
+            const { path, method } = houseAPIs.FETCH_EDIT_HISTORY;
+            const { NOT_FOUND, UNAUTHENTICATED, UNAUTHORIZED, VALID_STATUS_LIMIT } =
+                HTTP_STATUS_CODE;
+
+            const { status, data } = await callAxiosAPI({
+                url: buildURL(path, { houseId }, filters),
+                method: method as Method,
+            });
+
+            if (status === UNAUTHENTICATED || status === UNAUTHORIZED) {
+                throw new ValidationError('You can not access house edit history');
+            }
+
+            if (status === NOT_FOUND) {
+                throw new ValidationError('House edit history is not found');
+            }
+
+            const { success, message, data: houseEditHistoryResponse } = data || {};
+
+            if (!success || status >= VALID_STATUS_LIMIT) {
+                throw new ValidationError(message || 'House edit history can not be fetched');
+            }
+
+            const houseEditHistory: HouseEditHistoryType[] = get(
+                houseEditHistoryResponse,
+                'houseEditHistory',
+                []
+            ).map((h: any) => ({
+                task_type: '',
+                task_at: h.createdAt ? new Date(h.createdAt) : new Date(),
+                field: String(h.editedColumn ?? ''),
+                new_value: get(h, 'value.newValue', '').toString(),
+                old_value: get(h, 'value.oldValue', '').toString(),
+                editor: {
+                    id: h.editor.id,
+                    firstName: h.editor.firstName,
+                    lastName: h.editor.lastName,
+                },
+            }));
+
+            dispatch({
+                type: FETCH_HOUSE_EDIT_HISTORY,
+                payload: {
+                    houseEditHistory,
+                    houseEditHistoryCount: get(
+                        houseEditHistoryResponse,
+                        'houseEditHistoryCount',
+                        0
+                    ),
+                },
+            });
+        } catch (error) {
+            if (error instanceof Error) {
+                initiateToast({
+                    type: 'error',
+                    message: error.message.toString(),
+                });
+            }
         }
     };

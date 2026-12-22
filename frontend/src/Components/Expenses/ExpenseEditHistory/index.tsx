@@ -25,9 +25,9 @@ const ExpenseEditHistory = (props: ExpenseEditHistoryPropTypes) => {
             return;
         }
 
-        const { history } = expenseEditHistory;
+        const { history: editHistory } = expenseEditHistory;
 
-        return history.map((history) => (
+        return editHistory.map((history) => (
             <CustomEditHisotoryCard
                 key={`${history.task_at.toISOString()}`}
                 actionName={history.task_type}

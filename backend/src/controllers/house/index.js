@@ -161,7 +161,7 @@ const deleteHouse = async (req, res, next) => {
 const getHouseEditHistory = async (req, res, next) => {
     try {
         const { houseId } = req.params;
-        const { page = 1, limit = 10, editorName } = req.query;
+        const { page, limit, editorName } = req.query;
 
         const editHistory = await fetchHouseEditHistoryService(houseId, {
             page,
@@ -169,9 +169,13 @@ const getHouseEditHistory = async (req, res, next) => {
             editor: (editorName || '').trim(),
         });
 
-        return res.status(HTTP_STATUS.OK).json({
-            house: req.house,
-            ...editHistory,
+        return sendApiSuccessResponse(res, {
+            statusCode: HTTP_STATUS.OK,
+            message: 'House count fetched',
+            data: {
+                house: req.house,
+                ...editHistory,
+            },
         });
     } catch (error) {
         next(error);

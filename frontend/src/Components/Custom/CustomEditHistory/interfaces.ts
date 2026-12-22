@@ -5,4 +5,5 @@ export type CustomEditHisotoryCardPropsType = {
     actionAt: Date;
     newValue?: string;
     oldValue?: string;
+    shouldRenderAsHtml?: boolean;
 };

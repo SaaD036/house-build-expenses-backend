@@ -4,6 +4,7 @@ import {
     FETCH_HOUSE_LIST,
     FETCH_CREATED_HOUSE_COUNT,
     CREATE_HOUSE,
+    FETCH_HOUSE_EDIT_HISTORY,
 } from '../types/houses';
 
 import { HouseReducerStateType } from './reducerDataType';
@@ -14,6 +15,7 @@ const initialState: HouseReducerStateType = {
     houseCount: null,
     houseLastFetchTime: null,
     createdHouseCount: 0,
+    houseEditHistory: [],
 };
 
 const reducer = (
@@ -63,6 +65,16 @@ const reducer = (
         return {
             ...state,
             createdHouseCount: state.createdHouseCount + 1,
+        };
+    }
+
+    if (type === FETCH_HOUSE_EDIT_HISTORY) {
+        const { houseEditHistory, houseEditHistoryCount } = payload;
+
+        return {
+            ...state,
+            houseEditHistory,
+            houseEditHistoryCount,
         };
     }
 

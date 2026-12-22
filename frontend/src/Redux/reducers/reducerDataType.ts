@@ -6,7 +6,7 @@ import {
 import { CurrentViewType } from '../../Types';
 import { AccountUserType, UserType } from '../../Types/Users';
 import { DO, DoDetailsType } from '../../Types/DOs';
-import { HouseType } from '../../Types/Houses';
+import { HouseEditHistoryType, HouseType } from '../../Types/Houses';
 
 export type GeneralReducerStateType = {
     currentView: CurrentViewType | null;
@@ -18,6 +18,8 @@ export type HouseReducerStateType = {
     house: HouseType | null;
     houseLastFetchTime: Date | null;
     createdHouseCount: number;
+    houseEditHistory: HouseEditHistoryType[];
+    houseEditHistoryCount?: number;
 };
 
 export type ExpenseReducerStateType = {

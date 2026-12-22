@@ -10,7 +10,8 @@ import styles from './styles.module.css';
 import { CustomEditHisotoryCardPropsType } from './interfaces';
 
 const CustomEditHisotoryCard = (props: CustomEditHisotoryCardPropsType) => {
-    const { actionName, field, actionByName, actionAt, newValue, oldValue } = props;
+    const { actionName, field, actionByName, actionAt, newValue, oldValue, shouldRenderAsHtml } =
+        props;
 
     return (
         <Box className={styles.historyItemContainer}>
@@ -28,6 +29,7 @@ const CustomEditHisotoryCard = (props: CustomEditHisotoryCardPropsType) => {
                     prepareKeyValuePairForRow('New Value', newValue),
                     prepareKeyValuePairForRow('Old Value', oldValue),
                 ]}
+                shouldRenderAsHtml={shouldRenderAsHtml}
             />
         </Box>
     );
