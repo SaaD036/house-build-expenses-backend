@@ -5,7 +5,7 @@ import Box from '@mui/material/Box';
 import NoEditHistoryIcon from '@mui/icons-material/FileDownloadOff';
 
 import CustomNotFound from '../../Custom/CustomNotFound';
-import ExpenseEditHistoryCard from './ExpenseEditHistoryCard';
+import CustomEditHisotoryCard from '../../Custom/CustomEditHistory/CustomEditHisotoryCard';
 import ShimmerLoader, { ShimmerCardLoader } from '../../Custom/CustomLoadingItems/ShimmerLoader';
 
 import { getExpenseEditHistory } from '../../../Redux/actions/expenseAction';
@@ -25,11 +25,11 @@ const ExpenseEditHistory = (props: ExpenseEditHistoryPropTypes) => {
             return;
         }
 
-        const { history } = expenseEditHistory;
+        const { history: editHistory } = expenseEditHistory;
 
-        return history.map((history) => (
-            <ExpenseEditHistoryCard
-                key={'sdmnvkn'}
+        return editHistory.map((history) => (
+            <CustomEditHisotoryCard
+                key={`${history.task_at.toISOString()}`}
                 actionName={history.task_type}
                 actionAt={history.task_at}
                 actionByName={`${history.updater.firstName} ${history.updater.lastName}`}

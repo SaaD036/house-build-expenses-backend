@@ -8,6 +8,18 @@ const { UserRole } = require('../constants/roles');
 const { HTTP_STATUS } = require('../constants/http');
 const { HOUSE_ACCESS_TYPE } = require('../constants/houses/houseAccess');
 
+const toPlainHouse = (record) => {
+    if (!record) {
+        return null;
+    }
+
+    if (typeof record.get === 'function') {
+        return record.get({ plain: true });
+    }
+
+    return record;
+};
+
 /**
  * @param {string} accessType
  * @param {Object} options
@@ -109,7 +121,7 @@ const houseAccessMiddleware = (
             }
 
             if (addHouseToRequest) {
-                req.house = { ...house, access: accessType };
+                req.house = { ...toPlainHouse(house), access: accessType };
             }
 
             next();

@@ -5,8 +5,11 @@ import Box from '@mui/material/Box';
 
 export type CustomKeyValueInfo = { key: string; value: string | React.ReactNode };
 
-const CustomKeyValueDisplay = (props: { keyValueData: CustomKeyValueInfo[] }) => {
-    const { keyValueData } = props;
+const CustomKeyValueDisplay = (props: {
+    keyValueData: CustomKeyValueInfo[];
+    shouldRenderAsHtml?: boolean;
+}) => {
+    const { keyValueData, shouldRenderAsHtml } = props;
 
     return (
         <Box className="key-value-layout" style={{ marginTop: '5px' }}>
@@ -17,7 +20,11 @@ const CustomKeyValueDisplay = (props: { keyValueData: CustomKeyValueInfo[] }) =>
                     key={kv.key.replaceAll(' ', '-').toLowerCase()}
                 >
                     <span className={'text-normal key-value-label'}>{kv.key}</span>
-                    <span>{kv.value}</span>
+                    {shouldRenderAsHtml ? (
+                        <Typography dangerouslySetInnerHTML={{ __html: kv.value ?? '' }} />
+                    ) : (
+                        <span>{kv.value}</span>
+                    )}
                 </Typography>
             ))}
         </Box>

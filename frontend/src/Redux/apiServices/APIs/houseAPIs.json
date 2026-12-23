@@ -22,5 +22,9 @@
     "DELETE_HOUSE": {
         "path": "/house/{houseId}",
         "method": "DELETE"
+    },
+    "FETCH_EDIT_HISTORY": {
+        "path": "/house/{houseId}/edit-history",
+        "method": "GET"
     }
 }

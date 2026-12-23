@@ -1,5 +1,8 @@
+/* eslint-disable max-len */
 import { UserRoleType, UserType } from './Users';
 import { HOUSE_ACCESS_TYPE } from '../Constants/Houses';
+
+import { EditHistoryType } from './';
 import { MultiTabModalTabItemType } from '../Components/Custom/CustomModal/MultiTabModal/interfaces';
 
 export type HouseAccessForLoggedInUserType =
@@ -12,6 +15,8 @@ export type HouseAddressType = {
     upazilla: string;
     addressLine: string;
 };
+
+export type HouseEditHistoryType = EditHistoryType;
 
 export type HouseUserType = Pick<UserType, 'id' | 'firstName' | 'lastName'>;
 

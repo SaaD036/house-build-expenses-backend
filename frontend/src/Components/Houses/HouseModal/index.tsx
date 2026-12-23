@@ -7,6 +7,7 @@ import { getMultiTabModalTabItemsForHouseResource } from '../../../Utilities/Hou
 
 import { HouseModalPropType, HouseModalTabKeyType } from './interfaces';
 import { HOUSE_MODAL_TAB } from '../../../Constants/Houses';
+import HouseEditHistory from '../HouseEditHistory';
 
 const HouseModal = ({ house, houseModalTabKey, onCloseModal }: HouseModalPropType) => {
     const getTabContent = (tabKey: HouseModalTabKeyType): React.ReactNode => {
@@ -15,7 +16,7 @@ const HouseModal = ({ house, houseModalTabKey, onCloseModal }: HouseModalPropTyp
         }
 
         if (tabKey === HOUSE_MODAL_TAB.EDIT_HISTORY.key) {
-            return <div>This is house edit history</div>;
+            return <HouseEditHistory houseId={house?.id ?? ''} />;
         }
 
         if (tabKey === HOUSE_MODAL_TAB.ACCESS_LIST.key) {
@@ -25,7 +26,7 @@ const HouseModal = ({ house, houseModalTabKey, onCloseModal }: HouseModalPropTyp
         return <div>Content not found</div>;
     };
 
-    if (houseModalTabKey === undefined) {
+    if (!house || !houseModalTabKey) {
         return <></>;
     }
 
