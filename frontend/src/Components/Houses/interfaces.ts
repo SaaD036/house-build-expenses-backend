@@ -20,4 +20,5 @@ export type HouseTablePropsType = {
 
 export type HouseCardPropsType = {
     house: HouseType;
+    onActionMenuClick?: (event: React.MouseEvent<HTMLElement>, house: HouseType) => void;
 };

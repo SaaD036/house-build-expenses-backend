@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
 import HomeWorkOutlinedIcon from '@mui/icons-material/HomeWorkOutlined';
+import MoreVertIcon from '@mui/icons-material/MoreVert';
 import { Card, CardContent, Typography, Box, IconButton } from '@mui/material';
 
 import { formatDate } from '../../../Utilities/Date';
@@ -13,7 +14,7 @@ import { HouseCardPropsType } from '../interfaces';
 import HouseAddressRow from '../HouseAddressRow';
 
 const HouseCard = (props: HouseCardPropsType) => {
-    const { house } = props;
+    const { house, onActionMenuClick } = props;
 
     const renderCardFooterSection = () => {
         const { isApproved } = house;
@@ -110,6 +111,14 @@ const HouseCard = (props: HouseCardPropsType) => {
                 >
                     {house.name}
                 </Link>
+                <IconButton
+                    size="small"
+                    onClick={(e) => onActionMenuClick?.(e, house)}
+                    aria-label="house options"
+                    className={styles.cardHeaderActionBtn}
+                >
+                    <MoreVertIcon fontSize="small" />
+                </IconButton>
             </CardContent>
             <CardContent className="center">
                 {house.image ? (
