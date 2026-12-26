@@ -9,6 +9,13 @@ export type LoggedinUserType = {
     role: UserRoleType;
 };
 
+export type GenericUserType = {
+    id: number;
+    email?: string;
+    firstName: string;
+    lastName: string;
+};
+
 export type UserExpenseType = {
     id: number;
     amount: number;
@@ -36,3 +43,12 @@ export type UserAccountEditHistoryType = {
     lastResetPasswordTime?: Date | null;
     history?: { title?: string; createdAt?: Date }[];
 };
+
+export interface UserAccessItemType {
+    id: number;
+    accessFor: GenericUserType;
+    role: string;
+    accessBy: GenericUserType;
+    accessAt: Date;
+    accessUpdatedAt?: Date;
+}

@@ -156,7 +156,6 @@ a {
 
 .key-value-row {
     display: flex !important;
-    align-items: center;
 }
 
 .key-value-label {

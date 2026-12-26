@@ -4,6 +4,7 @@ import CustomModal from '../';
 
 import styles from './styles.module.css';
 import { MultiTabModalPropTypes } from './interfaces';
+import CustomErrorBoundary from '../../CustomErrorBoundary';
 
 const MultiTabModal = ({
     open,
@@ -35,7 +36,9 @@ const MultiTabModal = ({
                         );
                     })}
                 </div>
-                <div className={styles.contentArea}>{activeTab?.content ?? ''}</div>
+                <CustomErrorBoundary key={activeTabId}>
+                    <div className={styles.contentArea}>{activeTab?.content ?? ''}</div>
+                </CustomErrorBoundary>
             </div>
         </CustomModal>
     );

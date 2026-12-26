@@ -15,6 +15,7 @@ import {
     FETCH_CREATED_HOUSE_COUNT,
     CREATE_HOUSE,
     FETCH_HOUSE_EDIT_HISTORY,
+    FETCH_HOUSE_ACCESS,
 } from '../types/houses';
 
 import { HTTP_STATUS_CODE } from '../../Constants/HTTP';
@@ -24,6 +25,7 @@ import ValidationError from '../../ErrorHandlers/ValidationError';
 import { HouseEditHistoryType, HouseType } from '../../Types/Houses';
 import { HouseReducerStateType } from '../reducers/reducerDataType';
 import { CreateHouseFormValueType } from '../../Components/Houses/CreateHouse/constants';
+import { UserAccessItemType } from '../../Types/Users';
 
 type DispatchType = Dispatch<{ type: string; payload: Partial<HouseReducerStateType> }>;
 
@@ -364,5 +366,75 @@ export const fetchHouseEditHistoryAction =
                     message: error.message.toString(),
                 });
             }
+        }
+    };
+
+export const fetchHouseAccessAction =
+    (houseId: string | number, filters = {}) =>
+    async (dispatch: DispatchType): Promise<boolean> => {
+        try {
+            const { path, method } = houseAPIs.FETCH_HOUSE_ACCESS;
+            const { NOT_FOUND, UNAUTHENTICATED, UNAUTHORIZED, VALID_STATUS_LIMIT } =
+                HTTP_STATUS_CODE;
+
+            const { status, data: responseBody } = await callAxiosAPI({
+                url: buildURL(path, { houseId }, filters),
+                method: method as Method,
+            });
+
+            if (status === UNAUTHENTICATED || status === UNAUTHORIZED) {
+                throw new ValidationError('You can not access house user access list');
+            }
+
+            if (status === NOT_FOUND) {
+                throw new ValidationError('House access is not found');
+            }
+
+            const { success, message, data: responseData, meta } = responseBody || {};
+
+            if (!success || status >= VALID_STATUS_LIMIT) {
+                throw new ValidationError(message || 'House access can not be fetched');
+            }
+
+            const houseAccess: UserAccessItemType[] = get(responseData, 'houseAccess', []).map(
+                (item: any): UserAccessItemType => ({
+                    id: item.id,
+                    accessFor: {
+                        id: Number(item.user.id),
+                        email: item.user.email,
+                        firstName: item.user.firstName,
+                        lastName: item.user.lastName,
+                    },
+                    accessBy: {
+                        id: Number(item.accessProvider.id),
+                        email: item.accessProvider.email,
+                        firstName: item.accessProvider.firstName,
+                        lastName: item.accessProvider.lastName,
+                    },
+                    role: item.accessType,
+                    accessAt: new Date(item.createdAt),
+                    accessUpdatedAt: item.updatedAt ? new Date(item.updatedAt) : undefined,
+                })
+            );
+            const houseAccessCount = get(meta, 'pagination.totalItems', houseAccess.length);
+
+            dispatch({
+                type: FETCH_HOUSE_ACCESS,
+                payload: {
+                    houseAccess,
+                    houseAccessCount,
+                },
+            });
+
+            return true;
+        } catch (error) {
+            if (error instanceof Error) {
+                initiateToast({
+                    type: 'error',
+                    message: error.message.toString(),
+                });
+            }
+
+            return false;
         }
     };
