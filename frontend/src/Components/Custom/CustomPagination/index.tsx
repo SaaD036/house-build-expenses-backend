@@ -74,7 +74,7 @@ const CustomPagination = (props: CustomPaginationType) => {
             {renderSelectPaginatedItemSection()}
             <Pagination
                 page={page}
-                count={pageCount}
+                count={Math.ceil(pageCount)}
                 variant="outlined"
                 shape="rounded"
                 sx={{ width: 'fit-content' }}

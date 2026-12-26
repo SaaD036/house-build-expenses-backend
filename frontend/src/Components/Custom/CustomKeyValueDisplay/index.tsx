@@ -20,6 +20,7 @@ const CustomKeyValueDisplay = (props: {
                     key={kv.key.replaceAll(' ', '-').toLowerCase()}
                 >
                     <span className={'text-normal key-value-label'}>{kv.key}</span>
+                    <span style={{ marginLeft: '3px', marginRight: '8px' }}>::</span>
                     {shouldRenderAsHtml ? (
                         <Typography dangerouslySetInnerHTML={{ __html: kv.value ?? '' }} />
                     ) : (

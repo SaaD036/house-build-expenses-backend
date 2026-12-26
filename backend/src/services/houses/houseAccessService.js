@@ -31,7 +31,7 @@ const fetchAccessListForHouseService = async (houseId, params) => {
                     attributes: ['id', 'firstName', 'lastName', 'email'],
                 },
                 {
-                    association: 'accessorProvider',
+                    association: 'accessProvider',
                     required: true,
                     attributes: ['id', 'firstName', 'lastName', 'email'],
                 },

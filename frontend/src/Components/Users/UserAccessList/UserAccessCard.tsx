@@ -12,7 +12,7 @@ import { UserAccessCardPropsType } from './interfaces';
 import styles from './styles.module.css';
 
 const UserAccessCard = ({ userAccess, onRemove }: UserAccessCardPropsType) => {
-    const { userName, role, grantedByName, grantedAt } = userAccess;
+    const { role, accessFor, accessBy, accessAt, accessUpdatedAt } = userAccess;
 
     const handleRemove = () => {};
 
@@ -21,7 +21,7 @@ const UserAccessCard = ({ userAccess, onRemove }: UserAccessCardPropsType) => {
             <Box className={styles.cardHeader}>
                 <Box className={styles.headerLeft}>
                     <Typography className={styles.userName} component="h3">
-                        {userName}
+                        {`${accessFor.firstName} ${accessFor.lastName}`}
                     </Typography>
                     <Box className={styles.roleChip}>{role}</Box>
                 </Box>
@@ -37,10 +37,17 @@ const UserAccessCard = ({ userAccess, onRemove }: UserAccessCardPropsType) => {
             <Box className={styles.cardDetails}>
                 <CustomKeyValueDisplay
                     keyValueData={[
-                        prepareKeyValuePairForRow('Access Granted by', grantedByName),
                         prepareKeyValuePairForRow(
-                            'Access Granted at:',
-                            formatDate(grantedAt, 'm-full-dy-numeric')
+                            'Access Granted by',
+                            `${accessBy.firstName} ${accessBy.lastName}`
+                        ),
+                        prepareKeyValuePairForRow(
+                            'Access Granted at',
+                            formatDate(accessAt, 'm-full-dy-numeric')
+                        ),
+                        prepareKeyValuePairForRow(
+                            'Access Last Updated at',
+                            formatDate(accessUpdatedAt ?? accessAt, 'm-full-dy-numeric')
                         ),
                     ]}
                 />

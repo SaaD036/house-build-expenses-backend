@@ -20,7 +20,7 @@ module.exports = (sequelize) => {
 
             HouseAccess.belongsTo(User, {
                 foreignKey: 'accessBy',
-                as: 'accessorProvider',
+                as: 'accessProvider',
             });
         }
     }

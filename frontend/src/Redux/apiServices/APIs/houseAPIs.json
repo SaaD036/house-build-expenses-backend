@@ -26,5 +26,9 @@
     "FETCH_EDIT_HISTORY": {
         "path": "/house/{houseId}/edit-history",
         "method": "GET"
+    },
+    "FETCH_HOUSE_ACCESS": {
+        "path": "/house/{houseId}/house-access",
+        "method": "GET"
     }
 }
