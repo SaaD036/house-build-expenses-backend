@@ -45,7 +45,7 @@ router.get(
 );
 router.get(
     '/:houseId/edit-history',
-    houseAccessMiddleware(HOUSE_ACCESS_TYPE.CREATOR, {
+    houseAccessMiddleware(HOUSE_ACCESS_TYPE.CONTRIBUTOR, {
         addHouseToRequest: true,
         allowedForVisitorAdmin: true,
     }),
