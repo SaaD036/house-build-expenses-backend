@@ -9,6 +9,7 @@ export type CutomMenuItemsType = {
     Icon?: OverridableComponent<SvgIconTypeMap<any, 'svg'>> & { muiName: string };
     onClick: () => void;
     isDisabled?: boolean;
+    hide?: boolean;
 };
 
 export type CustomMenuProps = {

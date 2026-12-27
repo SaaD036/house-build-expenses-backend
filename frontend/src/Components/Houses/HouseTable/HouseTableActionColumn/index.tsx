@@ -13,6 +13,11 @@ import CustomMenu from '../../../Custom/CustomMenu';
 import { createActionColumnMenuItem } from '../../../Custom/CustomTable/utilities';
 
 import { HouseTableActionColumnPropsType } from '../interfaces';
+import {
+    hasContributorLevelAccessToHouse,
+    hasCreatorLevelAccessToHouse,
+} from '../../../../Utilities/Houses/HouseAccess';
+import { UserRole } from '../../../../Constants/Users';
 
 const HouseTableActionColumn = (props: HouseTableActionColumnPropsType) => {
     const {
@@ -46,13 +51,20 @@ const HouseTableActionColumn = (props: HouseTableActionColumnPropsType) => {
     };
 
     const getActionColumnMenuItems = () => {
+        const userAccessToHouse = selectedHouse.accessForLoggedInUser ?? UserRole.USER;
+        const isCreator = hasCreatorLevelAccessToHouse(userAccessToHouse, true);
+        const isContributor = hasContributorLevelAccessToHouse(userAccessToHouse, true);
+
         return [
-            createActionColumnMenuItem('edit_house', 'Edit House', EditIcon, onEditOptionClick),
+            createActionColumnMenuItem('edit_house', 'Edit House', EditIcon, onEditOptionClick, {
+                hide: !isContributor,
+            }),
             createActionColumnMenuItem(
                 'delete_house',
                 'Delete House',
                 DeleteIcon,
-                onDeleteOptionClick
+                onDeleteOptionClick,
+                { isDisabled: userAccessToHouse === UserRole.VISITOR, hide: !isCreator }
             ),
             createActionColumnMenuItem(
                 'see_house_details',
@@ -64,13 +76,15 @@ const HouseTableActionColumn = (props: HouseTableActionColumnPropsType) => {
                 'see_house_edit_history',
                 'See House Edit History',
                 EditHistoryIcon,
-                () => onSeeHouseEditHistory()
+                () => onSeeHouseEditHistory(),
+                { hide: !isContributor }
             ),
             createActionColumnMenuItem(
                 'see_house_access',
                 'See House Access',
                 HouseAccessIcon,
-                () => onSeeHouseAccess()
+                () => onSeeHouseAccess(),
+                { hide: !isCreator }
             ),
         ];
     };

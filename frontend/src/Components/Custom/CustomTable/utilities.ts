@@ -1,4 +1,5 @@
 import { IconTypes } from '../../../Types/IconsAndImages';
+import { CutomMenuItemsType } from '../CustomMenu/interfaces';
 import { CustomTableFilterItemType, CustomTableFilterFormDataType } from './interfaces';
 
 export const createActionColumnMenuItem = (
@@ -6,9 +7,9 @@ export const createActionColumnMenuItem = (
     label: string,
     Icon: IconTypes,
     onClick: () => void,
-    isDisabled?: boolean
+    optionalProps: Partial<CutomMenuItemsType> = {}
 ) => {
-    return { key, label, Icon, onClick, isDisabled };
+    return { key, label, Icon, onClick, ...optionalProps };
 };
 
 export const getTableFilterFormInitialData = (filterItems: CustomTableFilterItemType[]) => {

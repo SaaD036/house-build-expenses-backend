@@ -54,16 +54,18 @@ const CustomMenu = (props: CustomMenuProps) => {
             }}
         >
             {header}
-            {items.map((menuItem) => (
-                <MenuItem
-                    key={menuItem.key}
-                    onClick={() => onMenuItemClick(menuItem)}
-                    className={styles.menuItem}
-                    disabled={!!menuItem.isDisabled}
-                >
-                    <CustomMenuItemLabel label={menuItem.label} Icon={menuItem.Icon} />
-                </MenuItem>
-            ))}
+            {items
+                .filter((menuItem) => !menuItem.hide)
+                .map((menuItem) => (
+                    <MenuItem
+                        key={menuItem.key}
+                        onClick={() => onMenuItemClick(menuItem)}
+                        className={styles.menuItem}
+                        disabled={!!menuItem.isDisabled}
+                    >
+                        <CustomMenuItemLabel label={menuItem.label} Icon={menuItem.Icon} />
+                    </MenuItem>
+                ))}
         </Menu>
     );
 };

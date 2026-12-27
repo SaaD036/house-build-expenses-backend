@@ -97,7 +97,7 @@ const SeeExpensesTablePopers = (props: SeeExpensesTablePopersProps) => {
                     'Delete',
                     DeleteIcon,
                     () => setDdeleteExpensePopoverAnchorEl(actionColumMenuAnchorEl),
-                    userRole === UserRole.VISITOR
+                    { isDisabled: userRole === UserRole.VISITOR }
                 ),
                 createActionColumnMenuItem('add_do', 'Add to DO', DoIcon, () => {}),
             ];
