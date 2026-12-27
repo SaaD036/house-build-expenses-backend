@@ -9,6 +9,8 @@ import { HouseModalPropType, HouseModalTabKeyType } from './interfaces';
 import { HOUSE_MODAL_TAB } from '../../../Constants/Houses';
 import HouseEditHistory from '../HouseEditHistory';
 import UserAccessList from '../../Users/UserAccessList';
+import CustomNotFound from '../../Custom/CustomNotFound';
+import { initiateToast } from '../../Custom/CustomToast';
 
 const HouseModal = ({ house, houseModalTabKey, onCloseModal }: HouseModalPropType) => {
     const getTabContent = (tabKey: HouseModalTabKeyType): React.ReactNode => {
@@ -24,10 +26,15 @@ const HouseModal = ({ house, houseModalTabKey, onCloseModal }: HouseModalPropTyp
             return <UserAccessList houseId={house?.id ?? ''} />;
         }
 
-        return <div>Content not found</div>;
+        return <CustomNotFound title="Requested tab not found" iconSize={80} />;
     };
 
     if (!house || !houseModalTabKey) {
+        initiateToast({
+            type: 'warning',
+            message: 'House modal can not be opened as no house found',
+        });
+
         return <></>;
     }
 
