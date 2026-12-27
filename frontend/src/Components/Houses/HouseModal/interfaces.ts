@@ -6,7 +6,7 @@ export type HouseModalTabKeyType =
     | undefined;
 
 export type HouseModalPropType = {
-    house: HouseType | null;
+    house: HouseType;
     houseModalTabKey: HouseModalTabKeyType;
     onCloseModal: () => void;
 };
@@ -14,4 +14,3 @@ export type HouseModalPropType = {
 export type HouseModalDetailsPropsType = {
     house: HouseType | null;
 };
-
