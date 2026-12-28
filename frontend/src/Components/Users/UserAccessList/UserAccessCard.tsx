@@ -14,8 +14,6 @@ import styles from './styles.module.css';
 const UserAccessCard = ({ userAccess, onRemove }: UserAccessCardPropsType) => {
     const { role, accessFor, accessBy, accessAt, accessUpdatedAt } = userAccess;
 
-    const handleRemove = () => {};
-
     return (
         <Box className={styles.accessCard}>
             <Box className={styles.cardHeader}>
@@ -29,7 +27,7 @@ const UserAccessCard = ({ userAccess, onRemove }: UserAccessCardPropsType) => {
                     className={styles.closeButton}
                     size="small"
                     aria-label="Remove access"
-                    onClick={handleRemove}
+                    onClick={(event: React.MouseEvent<HTMLElement>) => onRemove(event, userAccess)}
                 >
                     <HighlightOffIcon />
                 </IconButton>
