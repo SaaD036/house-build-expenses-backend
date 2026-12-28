@@ -4,7 +4,7 @@ import {
     ExpenseType,
 } from '../../Types/expenses';
 import { CurrentViewType } from '../../Types';
-import { AccountUserType, UserType, UserAccessItemType } from '../../Types/Users';
+import { AccountUserType, UserType, UserAccessItemType, GenericUserType } from '../../Types/Users';
 import { DO, DoDetailsType } from '../../Types/DOs';
 import { HouseEditHistoryType, HouseType } from '../../Types/Houses';
 
@@ -22,6 +22,8 @@ export type HouseReducerStateType = {
     houseEditHistoryCount?: number;
     houseAccess: UserAccessItemType[];
     houseAccessCount: number;
+    availableUsersForAccess: GenericUserType[];
+    availableUsersForHouseAccessCount: number;
 };
 
 export type ExpenseReducerStateType = {

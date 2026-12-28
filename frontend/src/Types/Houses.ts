@@ -5,9 +5,10 @@ import { HOUSE_ACCESS_TYPE } from '../Constants/Houses';
 import { EditHistoryType } from './';
 import { MultiTabModalTabItemType } from '../Components/Custom/CustomModal/MultiTabModal/interfaces';
 
+export type HouseAccessType = (typeof HOUSE_ACCESS_TYPE)[keyof typeof HOUSE_ACCESS_TYPE];
 export type HouseAccessForLoggedInUserType =
-    | Extract<UserRoleType, 'admin' | 'visitor' | 'user'>
-    | (typeof HOUSE_ACCESS_TYPE)[keyof typeof HOUSE_ACCESS_TYPE];
+    | HouseAccessType
+    | Extract<UserRoleType, 'admin' | 'visitor' | 'user'>;
 
 export type HouseAddressType = {
     area: string;
