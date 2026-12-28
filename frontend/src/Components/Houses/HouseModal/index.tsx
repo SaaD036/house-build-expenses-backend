@@ -30,10 +30,6 @@ const HouseModal = (props: HouseModalPropType) => {
         return <CustomNotFound title="Requested tab not found" iconSize={80} />;
     };
 
-    if (!houseModalTabKey) {
-        return <></>;
-    }
-
     return (
         <MultiTabModal
             open

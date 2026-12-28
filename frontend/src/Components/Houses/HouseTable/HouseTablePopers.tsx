@@ -95,11 +95,13 @@ const HouseTablePopers = (props: HouseTablePopersPropsType) => {
                             />
                         </Box>
                     </CustomModal>
-                    <HouseModal
-                        house={selectedHouse}
-                        houseModalTabKey={houseModalTabKey}
-                        onCloseModal={onCloseHouseModal}
-                    />
+                    {houseModalTabKey && (
+                        <HouseModal
+                            house={selectedHouse}
+                            houseModalTabKey={houseModalTabKey}
+                            onCloseModal={onCloseHouseModal}
+                        />
+                    )}
                     <ConfirmationPopover
                         id={`delete-house-confirmation-${selectedHouse.id}`}
                         title="Delete House"
