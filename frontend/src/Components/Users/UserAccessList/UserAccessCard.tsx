@@ -10,6 +10,7 @@ import { prepareKeyValuePairForRow } from '../../Custom/CustomKeyValueDisplay/ut
 
 import { UserAccessCardPropsType } from './interfaces';
 import styles from './styles.module.css';
+import CustomSelect from '../../Custom/CustomSelect';
 
 const UserAccessCard = ({ userAccess, onRemove }: UserAccessCardPropsType) => {
     const { role, accessFor, accessBy, accessAt, accessUpdatedAt } = userAccess;
@@ -21,7 +22,19 @@ const UserAccessCard = ({ userAccess, onRemove }: UserAccessCardPropsType) => {
                     <Typography className={styles.userName} component="h3">
                         {`${accessFor.firstName} ${accessFor.lastName}`}
                     </Typography>
-                    <Box className={styles.roleChip}>{role}</Box>
+                    <CustomSelect
+                        label="Access"
+                        value={role}
+                        options={[
+                            {
+                                value: 'contributor',
+                                label: 'Contributor',
+                                description: 'Access as contributor',
+                            },
+                            { value: 'viewer', label: 'Viewer' },
+                        ]}
+                        onChange={() => {}}
+                    />
                 </Box>
                 <IconButton
                     className={styles.closeButton}

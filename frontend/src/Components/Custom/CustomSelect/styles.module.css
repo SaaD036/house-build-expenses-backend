@@ -1,0 +1,132 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    width: 100% !important;
+}
+
+.label {
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    color: #4b5563 !important;
+    margin-bottom: 6px !important;
+}
+
+.renderValueBox {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    overflow: hidden;
+}
+
+.iconWrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 12px;
+    color: #4b5563;
+    transition: color 0.2s ease-in-out;
+    flex-shrink: 0;
+}
+
+.iconWrapperFocused {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 12px;
+    color: #158901;
+    transition: color 0.2s ease-in-out;
+    flex-shrink: 0;
+}
+
+.textStack {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    overflow: hidden;
+}
+
+.title {
+    font-size: 0.95rem !important;
+    font-weight: 600 !important;
+    color: #111827 !important;
+    line-height: 1.25 !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.description {
+    font-size: 0.8rem !important;
+    color: #4b5563 !important;
+    margin-top: 2px !important;
+    line-height: 1.2 !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.placeholder {
+    font-size: 0.95rem !important;
+    color: #9ca3af !important;
+}
+
+.arrowIcon {
+    color: #4b5563 !important;
+    transition:
+        transform 0.2s ease-in-out,
+        color 0.2s ease-in-out !important;
+    margin-right: 4px;
+}
+
+.arrowIconOpen {
+    transform: rotate(180deg);
+    color: #158901 !important;
+}
+
+.menuPaper {
+    border-radius: 12px !important;
+    margin-top: 6px !important;
+    border: 1px solid #e5e7eb !important;
+    box-shadow:
+        0 10px 25px -5px rgba(0, 0, 0, 0.1),
+        0 8px 10px -6px rgba(0, 0, 0, 0.04) !important;
+    padding: 4px !important;
+}
+
+.menuItem {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    border-radius: 8px !important;
+    padding: 10px 14px !important;
+    margin: 2px 0 !important;
+    transition: background-color 0.15s ease-in-out !important;
+}
+
+.menuItem:hover {
+    background-color: #f3f4f6 !important;
+}
+
+.menuItemSelected {
+    background-color: #edf7ed !important;
+}
+
+.menuItemSelected:hover {
+    background-color: #e8f5e9 !important;
+}
+
+.selectedTitle {
+    color: #158901 !important;
+    font-weight: 600 !important;
+}
+
+.selectedDescription {
+    color: #166534 !important;
+}
+
+.checkIcon {
+    color: #158901 !important;
+    font-size: 1.25rem !important;
+    margin-left: 12px !important;
+    flex-shrink: 0;
+}
