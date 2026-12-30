@@ -38,7 +38,7 @@ const UserAccessList = (props: UserAccessListPropsType) => {
 
     const handleConfirmRemove = async () => {
         if (selectedAccess !== null) {
-            await onRemoveAccess(selectedAccess.id);
+            await onRemoveAccess(selectedAccess.accessFor.id, page);
         }
 
         handleClosePopover();

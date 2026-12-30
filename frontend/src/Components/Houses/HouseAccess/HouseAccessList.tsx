@@ -14,7 +14,13 @@ import { HouseAccessListPropsType } from './interfaces';
 import { TABLE_ROW_COUNT_OPTIONS } from '../../Custom/CustomTable/constants';
 
 const HouseAccessList = (props: HouseAccessListPropsType) => {
-    const { houseId, houseAccess, houseAccessCount, fetchHouseAccessAction } = props;
+    const {
+        houseId,
+        houseAccess,
+        houseAccessCount,
+        fetchHouseAccessAction,
+        removeHouseAccessAction,
+    } = props;
 
     const [isLoading, setIsLoading] = useState(false);
 
@@ -26,6 +32,18 @@ const HouseAccessList = (props: HouseAccessListPropsType) => {
         },
         [fetchHouseAccessAction, houseId]
     );
+
+    const handleRemoveHouseAccess = async (accessedUserId: string | number, page: number) => {
+        setIsLoading(true);
+
+        await removeHouseAccessAction(houseId, accessedUserId);
+        await loadHouseAccess({
+            page,
+            limit: TABLE_ROW_COUNT_OPTIONS[0],
+        });
+
+        setIsLoading(false);
+    };
 
     useEffect(() => {
         if (isNaN(Number(houseId))) {
@@ -43,7 +61,7 @@ const HouseAccessList = (props: HouseAccessListPropsType) => {
             loadingUsersAccess={isLoading}
             userAccess={houseAccess}
             userAccessCount={houseAccessCount}
-            onRemoveAccess={(houseAccessId: string | number) => {}}
+            onRemoveAccess={handleRemoveHouseAccess}
             loadUserAccess={loadHouseAccess}
         />
     );

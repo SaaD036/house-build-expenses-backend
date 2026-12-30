@@ -554,7 +554,7 @@ export const addAccessToHouseAction =
     };
 
 export const removeHouseAccessAction =
-    (houseId: string | number, houseAccessId: string | number) =>
+    (houseId: string | number, accessedUserId: string | number) =>
     async (dispatch: DispatchType): Promise<boolean> => {
         try {
             const { path, method } = houseAPIs.REMOVE_HOUSE_ACCESS;
@@ -562,7 +562,7 @@ export const removeHouseAccessAction =
                 HTTP_STATUS_CODE;
 
             const { status, data } = await callAxiosAPI({
-                url: buildURL(path, { houseId, houseAccessId }),
+                url: buildURL(path, { houseId, accessedUserId }),
                 method: method as Method,
             });
 

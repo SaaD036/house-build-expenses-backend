@@ -10,6 +10,6 @@ export interface UserAccessListPropsType {
     userAccess: UserAccessItemType[];
     userAccessCount: number;
     loadingUsersAccess: boolean;
-    onRemoveAccess: (userAccessId: string | number) => void | Promise<any>;
+    onRemoveAccess: (accessedUserId: string | number, page: number) => void | Promise<any>;
     loadUserAccess: (filter?: any) => Promise<void>;
 }

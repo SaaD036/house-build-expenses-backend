@@ -40,7 +40,7 @@
         "method": "POST"
     },
     "REMOVE_HOUSE_ACCESS": {
-        "path": "/house/{houseId}/revoke-access/{houseAccessId}",
+        "path": "/house/{houseId}/revoke-access/{accessedUserId}",
         "method": "DELETE"
     }
 }
