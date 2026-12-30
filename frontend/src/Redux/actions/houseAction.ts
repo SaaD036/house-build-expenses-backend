@@ -489,7 +489,7 @@ export const fetchAvailableUsersForHouseAccessAction =
             dispatch({
                 type: FETCH_AVAILABLE_USERS_FOR_HOUSE_ACCESS,
                 payload: {
-                    availableUsers,
+                    availableUsersForAccess: availableUsers,
                     availableUsersForHouseAccessCount,
                 },
             });
@@ -553,7 +553,7 @@ export const addAccessToHouseAction =
         }
     };
 
-export const removeHouseAccess =
+export const removeHouseAccessAction =
     (houseId: string | number, houseAccessId: string | number) =>
     async (dispatch: DispatchType): Promise<boolean> => {
         try {
@@ -597,5 +597,3 @@ export const removeHouseAccess =
             return false;
         }
     };
-
-export const removeHouseAccessAction = removeHouseAccess;

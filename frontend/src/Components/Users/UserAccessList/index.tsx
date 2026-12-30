@@ -1,5 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { connect } from 'react-redux';
+import React, { useMemo, useState } from 'react';
 
 import Box from '@mui/material/Box';
 import AccessibilityNewIcon from '@mui/icons-material/AccessibilityNew';
@@ -10,24 +9,17 @@ import CustomPagination from '../../Custom/CustomPagination';
 import ShimmerLoader from '../../Custom/CustomLoadingItems/ShimmerLoader';
 import ConfirmationPopover from '../../Custom/CustomPopover/ConfirmationPopover';
 
-import { fetchHouseAccessAction } from '../../../Redux/actions/houseAction';
-
-import { ReducerStateType } from '../../../Redux/reducers';
 import { UserAccessListPropsType } from './interfaces';
 import { UserAccessItemType } from '../../../Types/Users';
 
 import styles from './styles.module.css';
 import { TABLE_ROW_COUNT_OPTIONS } from '../../Custom/CustomTable/constants';
 
-const UserAccessList = ({
-    houseId,
-    houseAccess,
-    houseAccessCount,
-    fetchHouseAccessAction,
-    onRemove,
-}: UserAccessListPropsType) => {
+const UserAccessList = (props: UserAccessListPropsType) => {
+    const { userAccess, loadingUsersAccess, userAccessCount, onRemoveAccess, loadUserAccess } =
+        props;
+
     const [page, setPage] = useState(1);
-    const [loading, setLoading] = useState<boolean>(false);
     const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
     const [selectedAccess, setSelectedAccess] = useState<UserAccessItemType | null>(null);
 
@@ -45,11 +37,16 @@ const UserAccessList = ({
     };
 
     const handleConfirmRemove = async () => {
-        if (selectedAccess !== null && onRemove) {
-            await onRemove(selectedAccess.id);
+        if (selectedAccess !== null) {
+            await onRemoveAccess(selectedAccess.id);
         }
 
         handleClosePopover();
+    };
+
+    const updatePageAndLoadAccessData = async (p: number) => {
+        setPage(p);
+        loadUserAccess({ page: p, limit: TABLE_ROW_COUNT_OPTIONS[0] });
     };
 
     const confirmationMessage = useMemo(() => {
@@ -64,29 +61,10 @@ const UserAccessList = ({
         );
     }, [selectedAccess]);
 
-    useEffect(() => {
-        if (isNaN(Number(houseId))) {
-            return;
-        }
-
-        const loadHouseAccess = async () => {
-            setLoading(true);
-
-            await fetchHouseAccessAction(Number(houseId), {
-                page,
-                limit: TABLE_ROW_COUNT_OPTIONS[0],
-            });
-
-            setLoading(false);
-        };
-
-        loadHouseAccess();
-    }, [fetchHouseAccessAction, houseId, page]);
-
     return (
         <>
-            <ShimmerLoader loading={loading} itemCount={3} hasTitle hasText>
-                {!loading && houseAccess.length === 0 ? (
+            <ShimmerLoader loading={loadingUsersAccess} itemCount={3} hasTitle hasText>
+                {!loadingUsersAccess && userAccess.length === 0 ? (
                     <CustomNotFound
                         title="No access for this house is granted yet"
                         Icon={AccessibilityNewIcon}
@@ -94,7 +72,7 @@ const UserAccessList = ({
                     />
                 ) : (
                     <Box className={styles.listContainer}>
-                        {houseAccess.map((access) => (
+                        {userAccess.map((access) => (
                             <UserAccessCard
                                 key={`house-modal-access-${access.id}`}
                                 userAccess={access}
@@ -103,8 +81,8 @@ const UserAccessList = ({
                         ))}
                         <CustomPagination
                             page={page}
-                            pageCount={houseAccessCount / TABLE_ROW_COUNT_OPTIONS[0]}
-                            setPage={(p: number) => setPage(p)}
+                            pageCount={userAccessCount / TABLE_ROW_COUNT_OPTIONS[0]}
+                            setPage={updatePageAndLoadAccessData}
                         />
                     </Box>
                 )}
@@ -123,13 +101,4 @@ const UserAccessList = ({
     );
 };
 
-const mapStateToProps = (state: ReducerStateType) => ({
-    houseAccess: state.house.houseAccess ?? [],
-    houseAccessCount: state.house.houseAccessCount ?? 0,
-});
-
-const mapDispatchToProps = {
-    fetchHouseAccessAction,
-};
-
-export default connect(mapStateToProps, mapDispatchToProps)(UserAccessList);
+export default UserAccessList;

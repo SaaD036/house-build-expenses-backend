@@ -2,8 +2,8 @@ import React from 'react';
 
 import HouseModalDetails from './HouseModalDetails';
 import HouseEditHistory from '../HouseEditHistory';
-import UserAccessList from '../../Users/UserAccessList';
 import CustomNotFound from '../../Custom/CustomNotFound';
+import HouseAccessList from '../HouseAccess/HouseAccessList';
 import MultiTabModal from '../../Custom/CustomModal/MultiTabModal';
 
 import { getMultiTabModalTabItemsForHouseResource } from '../../../Utilities/Houses';
@@ -20,11 +20,11 @@ const HouseModal = (props: HouseModalPropType) => {
         }
 
         if (tabKey === HOUSE_MODAL_TAB.EDIT_HISTORY.key) {
-            return <HouseEditHistory houseId={house?.id ?? ''} />;
+            return <HouseEditHistory houseId={house.id ?? ''} />;
         }
 
         if (tabKey === HOUSE_MODAL_TAB.ACCESS_LIST.key) {
-            return <UserAccessList houseId={house?.id ?? ''} />;
+            return <HouseAccessList houseId={house.id} />;
         }
 
         return <CustomNotFound title="Requested tab not found" iconSize={80} />;

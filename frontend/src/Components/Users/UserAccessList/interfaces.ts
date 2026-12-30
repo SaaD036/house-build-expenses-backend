@@ -7,9 +7,9 @@ export interface UserAccessCardPropsType {
 }
 
 export interface UserAccessListPropsType {
-    houseId: string | number;
-    houseAccess: UserAccessItemType[];
-    houseAccessCount: number;
-    fetchHouseAccessAction: (houseId: string | number, filters: any) => Promise<boolean>;
-    onRemove?: (id: string | number) => void | Promise<any>;
+    userAccess: UserAccessItemType[];
+    userAccessCount: number;
+    loadingUsersAccess: boolean;
+    onRemoveAccess: (userAccessId: string | number) => void | Promise<any>;
+    loadUserAccess: (filter?: any) => Promise<void>;
 }
