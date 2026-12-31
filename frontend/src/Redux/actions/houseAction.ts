@@ -532,7 +532,7 @@ export const addAccessToHouseAction =
             const { success, message } = data || {};
 
             if (!success || status >= VALID_STATUS_LIMIT) {
-                throw new ValidationError(message || 'Failed to add house access');
+                throw new ValidationError(message || 'Failed to add/update house access');
             }
 
             initiateToast({

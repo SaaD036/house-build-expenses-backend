@@ -20,6 +20,7 @@ const UserAccessList = <T extends string = string>(props: UserAccessListPropsTyp
         userAccess,
         loadingUsersAccess,
         userAccessCount,
+        userAccessDropdownItems,
         onRemoveAccess,
         loadUserAccess,
         onCreateUpdateAccess,
@@ -82,8 +83,11 @@ const UserAccessList = <T extends string = string>(props: UserAccessListPropsTyp
                             <UserAccessCard
                                 key={`house-modal-access-${access.id}`}
                                 userAccess={access}
+                                userAccessDropdownItems={userAccessDropdownItems}
                                 onRemove={handleOpenRemoveConfirm}
-                                onCreateUpdateAccess={onCreateUpdateAccess}
+                                onCreateUpdateAccess={async (userId: number, accessType: T) =>
+                                    await onCreateUpdateAccess(userId, accessType, page)
+                                }
                             />
                         ))}
                         <CustomPagination

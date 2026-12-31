@@ -16,6 +16,7 @@ const UserAccessCard = <T extends string = string>({
     userAccess,
     onRemove,
     onCreateUpdateAccess,
+    userAccessDropdownItems,
 }: UserAccessCardPropsType<T>) => {
     const { role, accessFor, accessBy, accessAt, accessUpdatedAt } = userAccess;
 
@@ -44,7 +45,7 @@ const UserAccessCard = <T extends string = string>({
                     <CustomSelect
                         label="Access"
                         value={role as T}
-                        options={[]}
+                        options={userAccessDropdownItems}
                         disabled={loading}
                         onChange={handleAccessUpdate}
                     />

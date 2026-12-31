@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 
-export interface CustomSelectOption<T> {
+export interface CustomSelectOption<T extends string = string> {
     value: T;
     label: string;
     description?: string;

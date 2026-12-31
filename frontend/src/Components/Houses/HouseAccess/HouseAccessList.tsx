@@ -9,11 +9,12 @@ import {
     removeHouseAccessAction,
 } from '../../../Redux/actions/houseAction';
 
-import { ReducerStateType } from '../../../Redux/reducers';
 import { HouseAccessListPropsType } from './interfaces';
-
-import { TABLE_ROW_COUNT_OPTIONS } from '../../Custom/CustomTable/constants';
 import { HouseAccessType } from '../../../Types/Houses';
+import { ReducerStateType } from '../../../Redux/reducers';
+
+import { HOUSE_ACCESS_DROPDOWN_OPTIONS } from './constants';
+import { TABLE_ROW_COUNT_OPTIONS } from '../../Custom/CustomTable/constants';
 
 const HouseAccessList = (props: HouseAccessListPropsType) => {
     const {
@@ -48,8 +49,16 @@ const HouseAccessList = (props: HouseAccessListPropsType) => {
         setIsLoading(false);
     };
 
-    const handleAddUpdateHouseAccess = async (userId: number, accessType: HouseAccessType) => {
+    const handleAddUpdateHouseAccess = async (
+        userId: number,
+        accessType: HouseAccessType,
+        page: number
+    ) => {
         await addAccessToHouseAction(houseId, { userId, accessType });
+        loadHouseAccess({
+            page,
+            limit: TABLE_ROW_COUNT_OPTIONS[0],
+        });
     };
 
     useEffect(() => {
@@ -68,6 +77,7 @@ const HouseAccessList = (props: HouseAccessListPropsType) => {
             loadingUsersAccess={isLoading}
             userAccess={houseAccess}
             userAccessCount={houseAccessCount}
+            userAccessDropdownItems={HOUSE_ACCESS_DROPDOWN_OPTIONS}
             loadUserAccess={loadHouseAccess}
             onRemoveAccess={handleRemoveHouseAccess}
             onCreateUpdateAccess={handleAddUpdateHouseAccess}
