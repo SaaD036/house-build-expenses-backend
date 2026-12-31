@@ -6,6 +6,7 @@ import {
     CREATE_HOUSE,
     FETCH_HOUSE_EDIT_HISTORY,
     FETCH_HOUSE_ACCESS,
+    FETCH_AVAILABLE_USERS_FOR_HOUSE_ACCESS,
 } from '../types/houses';
 
 import { HouseReducerStateType } from './reducerDataType';
@@ -19,11 +20,16 @@ const initialState: HouseReducerStateType = {
     houseEditHistory: [],
     houseAccess: [],
     houseAccessCount: 0,
+    availableUsersForAccess: [],
+    availableUsersForHouseAccessCount: 0,
 };
 
 const reducer = (
-    state: HouseReducerStateType & { createHouseCount?: any } = initialState,
-    action: { type: string; payload: Partial<HouseReducerStateType> }
+    state: HouseReducerStateType = initialState,
+    action: {
+        type: string;
+        payload: Partial<HouseReducerStateType>;
+    }
 ) => {
     const { type, payload } = action;
 
@@ -88,6 +94,16 @@ const reducer = (
             ...state,
             houseAccess,
             houseAccessCount,
+        };
+    }
+
+    if (type === FETCH_AVAILABLE_USERS_FOR_HOUSE_ACCESS) {
+        const { availableUsersForAccess, availableUsersForHouseAccessCount } = payload;
+
+        return {
+            ...state,
+            availableUsersForAccess: availableUsersForAccess ?? [],
+            availableUsersForHouseAccessCount: availableUsersForHouseAccessCount ?? 0,
         };
     }
 

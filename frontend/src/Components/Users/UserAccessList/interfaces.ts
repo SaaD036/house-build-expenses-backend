@@ -1,13 +1,21 @@
-import { UserAccessItemType } from '../../../Types/Users';
+import React from 'react';
 
-export interface UserAccessCardPropsType {
+import { UserAccessItemType } from '../../../Types/Users';
+import { CustomSelectOption } from '../../Custom/CustomSelect/interfaces';
+
+export interface UserAccessCardPropsType<T extends string = string> {
     userAccess: UserAccessItemType;
-    onRemove?: (id: string) => void;
+    userAccessDropdownItems: CustomSelectOption<T>[];
+    onCreateUpdateAccess: (userId: number, accessType: T) => Promise<void>;
+    onRemove: (event: React.MouseEvent<HTMLElement>, address: UserAccessItemType) => void;
 }
 
-export interface UserAccessListPropsType {
-    houseId: string | number;
-    houseAccess: UserAccessItemType[];
-    houseAccessCount: number;
-    fetchHouseAccessAction: (houseId: string | number, filters: any) => Promise<boolean>;
+export interface UserAccessListPropsType<T extends string = string> {
+    userAccess: UserAccessItemType[];
+    userAccessCount: number;
+    loadingUsersAccess: boolean;
+    userAccessDropdownItems: CustomSelectOption<T>[];
+    loadUserAccess: (filter?: any) => Promise<void>;
+    onCreateUpdateAccess: (userId: number, accessType: T, page: number) => Promise<void>;
+    onRemoveAccess: (accessedUserId: string | number, page: number) => void | Promise<any>;
 }

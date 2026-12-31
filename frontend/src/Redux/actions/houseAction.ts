@@ -16,18 +16,22 @@ import {
     CREATE_HOUSE,
     FETCH_HOUSE_EDIT_HISTORY,
     FETCH_HOUSE_ACCESS,
+    FETCH_AVAILABLE_USERS_FOR_HOUSE_ACCESS,
 } from '../types/houses';
 
 import { HTTP_STATUS_CODE } from '../../Constants/HTTP';
 import houseAPIs from '../apiServices/APIs/houseAPIs.json';
 import ValidationError from '../../ErrorHandlers/ValidationError';
 
-import { HouseEditHistoryType, HouseType } from '../../Types/Houses';
+import { HouseAccessType, HouseEditHistoryType, HouseType } from '../../Types/Houses';
 import { HouseReducerStateType } from '../reducers/reducerDataType';
 import { CreateHouseFormValueType } from '../../Components/Houses/CreateHouse/constants';
-import { UserAccessItemType } from '../../Types/Users';
+import { GenericUserType, UserAccessItemType } from '../../Types/Users';
 
-type DispatchType = Dispatch<{ type: string; payload: Partial<HouseReducerStateType> }>;
+type DispatchType = Dispatch<{
+    type: string;
+    payload: Partial<HouseReducerStateType>;
+}>;
 
 export const fetchHouseList = (filters: any) => async (dispatch: DispatchType) => {
     try {
@@ -424,6 +428,161 @@ export const fetchHouseAccessAction =
                     houseAccess,
                     houseAccessCount,
                 },
+            });
+
+            return true;
+        } catch (error) {
+            if (error instanceof Error) {
+                initiateToast({
+                    type: 'error',
+                    message: error.message.toString(),
+                });
+            }
+
+            return false;
+        }
+    };
+
+export const fetchAvailableUsersForHouseAccessAction =
+    (houseId: string | number, filters = {}) =>
+    async (dispatch: DispatchType): Promise<boolean> => {
+        try {
+            const { path, method } = houseAPIs.FETCH_AVAILABLE_USERS_FOR_HOUSE_ACCESS;
+            const { NOT_FOUND, UNAUTHENTICATED, UNAUTHORIZED, VALID_STATUS_LIMIT } =
+                HTTP_STATUS_CODE;
+
+            const { status, data: responseBody } = await callAxiosAPI({
+                url: buildURL(path, { houseId }, filters),
+                method: method as Method,
+            });
+
+            if (status === UNAUTHENTICATED || status === UNAUTHORIZED) {
+                throw new ValidationError('You can not access available users for house access');
+            }
+
+            if (status === NOT_FOUND) {
+                throw new ValidationError('House is not found');
+            }
+
+            const { success, message, data: responseData, meta } = responseBody || {};
+
+            if (!success || status >= VALID_STATUS_LIMIT) {
+                throw new ValidationError(
+                    message || 'Available users for house access can not be fetched'
+                );
+            }
+
+            const availableUsers: GenericUserType[] = get(responseData, 'availableUsers', []).map(
+                (user: any): GenericUserType => ({
+                    id: Number(user.id),
+                    firstName: user.firstName,
+                    lastName: user.lastName,
+                })
+            );
+
+            const availableUsersForHouseAccessCount = get(
+                meta,
+                'pagination.totalItems',
+                get(responseData, 'totalAvailableUsersCount', availableUsers.length)
+            );
+
+            dispatch({
+                type: FETCH_AVAILABLE_USERS_FOR_HOUSE_ACCESS,
+                payload: {
+                    availableUsersForAccess: availableUsers,
+                    availableUsersForHouseAccessCount,
+                },
+            });
+
+            return true;
+        } catch (error) {
+            if (error instanceof Error) {
+                initiateToast({
+                    type: 'error',
+                    message: error.message.toString(),
+                });
+            }
+
+            return false;
+        }
+    };
+
+export const addAccessToHouseAction =
+    (houseId: string | number, accessData: { userId: number; accessType: HouseAccessType }) =>
+    async (dispatch: DispatchType): Promise<boolean> => {
+        try {
+            const { path, method } = houseAPIs.ADD_HOUSE_ACCESS;
+            const { NOT_FOUND, UNAUTHENTICATED, UNAUTHORIZED, VALID_STATUS_LIMIT } =
+                HTTP_STATUS_CODE;
+
+            const { status, data } = await callAxiosAPI({
+                url: buildURL(path, { houseId }),
+                method: method as Method,
+                data: accessData,
+            });
+
+            if (status === UNAUTHENTICATED || status === UNAUTHORIZED) {
+                throw new ValidationError('You can not add access to this house');
+            }
+
+            if (status === NOT_FOUND) {
+                throw new ValidationError('House is not found');
+            }
+
+            const { success, message } = data || {};
+
+            if (!success || status >= VALID_STATUS_LIMIT) {
+                throw new ValidationError(message || 'Failed to add/update house access');
+            }
+
+            initiateToast({
+                type: 'success',
+                message,
+            });
+
+            return true;
+        } catch (error) {
+            if (error instanceof Error) {
+                initiateToast({
+                    type: 'error',
+                    message: error.message.toString(),
+                });
+            }
+
+            return false;
+        }
+    };
+
+export const removeHouseAccessAction =
+    (houseId: string | number, accessedUserId: string | number) =>
+    async (dispatch: DispatchType): Promise<boolean> => {
+        try {
+            const { path, method } = houseAPIs.REMOVE_HOUSE_ACCESS;
+            const { NOT_FOUND, UNAUTHENTICATED, UNAUTHORIZED, VALID_STATUS_LIMIT } =
+                HTTP_STATUS_CODE;
+
+            const { status, data } = await callAxiosAPI({
+                url: buildURL(path, { houseId, accessedUserId }),
+                method: method as Method,
+            });
+
+            if (status === UNAUTHENTICATED || status === UNAUTHORIZED) {
+                throw new ValidationError('You can not remove access for this house');
+            }
+
+            if (status === NOT_FOUND) {
+                throw new ValidationError('House is not found');
+            }
+
+            const { success, message } = data || {};
+
+            if (!success || status >= VALID_STATUS_LIMIT) {
+                throw new ValidationError(message || 'Failed to remove house access');
+            }
+
+            initiateToast({
+                type: 'success',
+                message,
             });
 
             return true;

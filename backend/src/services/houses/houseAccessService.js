@@ -168,8 +168,8 @@ const removeUserAccessesFromHouseService = async (houseId, usersIdx, loggedInUse
         userIdxWithAccessMap.set(u.id, u.houseAccess);
     }
 
-    const payLoadUserIdxWithNoAccess = usersIdx.filter((u) => !userIdxWithAccessMap.has(u));
-    const payLoadUserIdxWithAccess = usersIdx.filter((u) => userIdxWithAccessMap.has(u));
+    const payLoadUserIdxWithNoAccess = usersIdx.filter((u) => !userIdxWithAccessMap.has(Number(u)));
+    const payLoadUserIdxWithAccess = usersIdx.filter((u) => userIdxWithAccessMap.has(Number(u)));
 
     if (payLoadUserIdxWithAccess.length === 0) {
         return {

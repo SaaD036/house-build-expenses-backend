@@ -30,5 +30,17 @@
     "FETCH_HOUSE_ACCESS": {
         "path": "/house/{houseId}/house-access",
         "method": "GET"
+    },
+    "FETCH_AVAILABLE_USERS_FOR_HOUSE_ACCESS": {
+        "path": "/house/{houseId}/users-for-access",
+        "method": "GET"
+    },
+    "ADD_HOUSE_ACCESS": {
+        "path": "/house/{houseId}/add-access",
+        "method": "POST"
+    },
+    "REMOVE_HOUSE_ACCESS": {
+        "path": "/house/{houseId}/revoke-access/{accessedUserId}",
+        "method": "DELETE"
     }
 }

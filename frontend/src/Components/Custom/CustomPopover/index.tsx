@@ -1,6 +1,8 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 
 import { Overlay, Popover } from 'react-bootstrap';
+
+import { getDynamicZIndex } from './utilities';
 
 import { CustomPopoverProps } from './interfaces';
 import styles from './styles.module.css';
@@ -17,6 +19,8 @@ const CustomPopover = (props: CustomPopoverProps) => {
         bodyClassname,
         onClose,
     } = props;
+
+    const dynamicZIndex = useMemo(() => getDynamicZIndex(anchorEl), [anchorEl]);
 
     const renderPopoverHeader = () => {
         if (typeof title !== 'string') {
@@ -35,7 +39,11 @@ const CustomPopover = (props: CustomPopoverProps) => {
                 onHide={onClose}
                 placement={placement}
             >
-                <Popover id={id} className={`${styles.popover}  ${className || ''}`}>
+                <Popover
+                    id={id}
+                    className={`${styles.popover}  ${className || ''}`}
+                    style={{ zIndex: dynamicZIndex }}
+                >
                     {title && (
                         <Popover.Header
                             className={`${styles.popoverHeader} ${headerClassName || ''}`}

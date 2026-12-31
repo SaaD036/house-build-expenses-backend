@@ -138,9 +138,16 @@ const getAvailableUsersForHouseAccess = async (req, res, next) => {
             searchTerm,
         });
 
-        return res.status(HTTP_STATUS.OK).json({
-            users,
-            totalUserCount,
+        return sendApiSuccessResponse(res, {
+            statusCode: HTTP_STATUS.OK,
+            message: 'Available users for house access are fetched.',
+            data: {
+                availableUsers: users,
+                totalAvailableUsersCount: totalUserCount,
+            },
+            meta: {
+                pagination: preparePaginationResponse(totalUserCount, page, limit),
+            },
         });
     } catch (error) {
         next(error);
