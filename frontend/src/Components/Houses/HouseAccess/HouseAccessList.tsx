@@ -5,6 +5,7 @@ import UserAccessList from '../../Users/UserAccessList';
 
 import {
     fetchHouseAccessAction,
+    addAccessToHouseAction,
     removeHouseAccessAction,
 } from '../../../Redux/actions/houseAction';
 
@@ -12,6 +13,7 @@ import { ReducerStateType } from '../../../Redux/reducers';
 import { HouseAccessListPropsType } from './interfaces';
 
 import { TABLE_ROW_COUNT_OPTIONS } from '../../Custom/CustomTable/constants';
+import { HouseAccessType } from '../../../Types/Houses';
 
 const HouseAccessList = (props: HouseAccessListPropsType) => {
     const {
@@ -19,6 +21,7 @@ const HouseAccessList = (props: HouseAccessListPropsType) => {
         houseAccess,
         houseAccessCount,
         fetchHouseAccessAction,
+        addAccessToHouseAction,
         removeHouseAccessAction,
     } = props;
 
@@ -45,6 +48,10 @@ const HouseAccessList = (props: HouseAccessListPropsType) => {
         setIsLoading(false);
     };
 
+    const handleAddUpdateHouseAccess = async (userId: number, accessType: HouseAccessType) => {
+        await addAccessToHouseAction(houseId, { userId, accessType });
+    };
+
     useEffect(() => {
         if (isNaN(Number(houseId))) {
             return;
@@ -61,8 +68,9 @@ const HouseAccessList = (props: HouseAccessListPropsType) => {
             loadingUsersAccess={isLoading}
             userAccess={houseAccess}
             userAccessCount={houseAccessCount}
-            onRemoveAccess={handleRemoveHouseAccess}
             loadUserAccess={loadHouseAccess}
+            onRemoveAccess={handleRemoveHouseAccess}
+            onCreateUpdateAccess={handleAddUpdateHouseAccess}
         />
     );
 };
@@ -74,6 +82,7 @@ const mapStateToProps = (state: ReducerStateType) => ({
 
 const mapDispatchToProps = {
     fetchHouseAccessAction,
+    addAccessToHouseAction,
     removeHouseAccessAction,
 };
 

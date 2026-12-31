@@ -15,9 +15,15 @@ import { UserAccessItemType } from '../../../Types/Users';
 import styles from './styles.module.css';
 import { TABLE_ROW_COUNT_OPTIONS } from '../../Custom/CustomTable/constants';
 
-const UserAccessList = (props: UserAccessListPropsType) => {
-    const { userAccess, loadingUsersAccess, userAccessCount, onRemoveAccess, loadUserAccess } =
-        props;
+const UserAccessList = <T extends string = string>(props: UserAccessListPropsType<T>) => {
+    const {
+        userAccess,
+        loadingUsersAccess,
+        userAccessCount,
+        onRemoveAccess,
+        loadUserAccess,
+        onCreateUpdateAccess,
+    } = props;
 
     const [page, setPage] = useState(1);
     const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
@@ -77,6 +83,7 @@ const UserAccessList = (props: UserAccessListPropsType) => {
                                 key={`house-modal-access-${access.id}`}
                                 userAccess={access}
                                 onRemove={handleOpenRemoveConfirm}
+                                onCreateUpdateAccess={onCreateUpdateAccess}
                             />
                         ))}
                         <CustomPagination

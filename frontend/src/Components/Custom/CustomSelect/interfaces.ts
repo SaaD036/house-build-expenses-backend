@@ -1,20 +1,20 @@
 import { ReactNode } from 'react';
 
-export interface CustomSelectOption {
-    value: string | number;
+export interface CustomSelectOption<T> {
+    value: T;
     label: string;
     description?: string;
     icon?: ReactNode;
     disabled?: boolean;
 }
 
-export interface CustomSelectProps {
+export interface CustomSelectProps<T extends string = string> {
     id?: string;
     name?: string;
     label?: string;
-    value: string | number;
-    options: CustomSelectOption[];
-    onChange: (value: string | number, option?: CustomSelectOption) => void;
+    value: T;
+    options: CustomSelectOption<T>[];
+    onChange: (value: T, option?: CustomSelectOption<T>) => void;
     icon?: ReactNode;
     placeholder?: string;
     disabled?: boolean;

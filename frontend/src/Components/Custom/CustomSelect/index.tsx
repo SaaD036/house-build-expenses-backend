@@ -14,7 +14,7 @@ import Check from '@mui/icons-material/Check';
 import { CustomSelectProps, CustomSelectOption } from './interfaces';
 import styles from './styles.module.css';
 
-const CustomSelect: React.FC<CustomSelectProps> = ({
+const CustomSelect = <T extends string = string>({
     id,
     name,
     label,
@@ -28,10 +28,10 @@ const CustomSelect: React.FC<CustomSelectProps> = ({
     helperText,
     className,
     fullWidth = true,
-}) => {
+}: CustomSelectProps<T>) => {
     const [isOpen, setIsOpen] = useState<boolean>(false);
 
-    const selectedOption: CustomSelectOption | undefined = options.find(
+    const selectedOption: CustomSelectOption<T> | undefined = options.find(
         (option) => option.value === value
     );
 
@@ -62,8 +62,8 @@ const CustomSelect: React.FC<CustomSelectProps> = ({
         [isOpen]
     );
 
-    const handleChange = (event: SelectChangeEvent<string | number>) => {
-        const selectedValue = event.target.value;
+    const handleChange = (event: SelectChangeEvent<T>) => {
+        const selectedValue = event.target.value as T;
         const foundOption = options.find((opt) => opt.value === selectedValue);
         onChange(selectedValue, foundOption);
     };
@@ -103,7 +103,7 @@ const CustomSelect: React.FC<CustomSelectProps> = ({
         );
     };
 
-    const renderSelectOptions = (option: CustomSelectOption) => {
+    const renderSelectOptions = (option: CustomSelectOption<T>) => {
         const isSelected = option.value === value;
         const classNameMenuItem = `
             ${styles.menuItem} ${isSelected ? styles.menuItemSelected : ''}
@@ -117,7 +117,7 @@ const CustomSelect: React.FC<CustomSelectProps> = ({
 
         return (
             <MenuItem
-                key={option.value}
+                key={`${option.value}`}
                 value={option.value}
                 disabled={option.disabled}
                 className={classNameMenuItem}
@@ -168,7 +168,7 @@ const CustomSelect: React.FC<CustomSelectProps> = ({
                     {label}
                 </Typography>
             )}
-            <Select<string | number>
+            <Select<T>
                 id={id}
                 name={name}
                 value={value}
