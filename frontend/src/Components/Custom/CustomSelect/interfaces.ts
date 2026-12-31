@@ -22,4 +22,5 @@ export interface CustomSelectProps<T extends string = string> {
     helperText?: string;
     className?: string;
     fullWidth?: boolean;
+    loading?: boolean;
 }

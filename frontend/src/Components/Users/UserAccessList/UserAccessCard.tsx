@@ -47,6 +47,7 @@ const UserAccessCard = <T extends string = string>({
                         value={role as T}
                         options={userAccessDropdownItems}
                         disabled={loading}
+                        loading={loading}
                         onChange={handleAccessUpdate}
                     />
                 </Box>
