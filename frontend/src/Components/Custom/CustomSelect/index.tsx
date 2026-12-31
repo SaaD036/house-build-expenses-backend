@@ -13,6 +13,7 @@ import Check from '@mui/icons-material/Check';
 
 import { CustomSelectProps, CustomSelectOption } from './interfaces';
 import styles from './styles.module.css';
+import AtomicComponentLoader from '../CustomLoadingItems/AtomicComponentLoader';
 
 const CustomSelect = <T extends string = string>({
     id,
@@ -22,6 +23,7 @@ const CustomSelect = <T extends string = string>({
     options,
     onChange,
     icon,
+    loading,
     placeholder = 'Select an option',
     disabled = false,
     error = false,
@@ -68,16 +70,28 @@ const CustomSelect = <T extends string = string>({
         onChange(selectedValue, foundOption);
     };
 
-    const CustomArrowIcon = (iconProps: React.ComponentProps<typeof KeyboardArrowDown>) => (
-        <KeyboardArrowDown
-            {...iconProps}
-            className={`
+    const CustomArrowOrLoadingIcon = (
+        iconProps: React.ComponentProps<typeof KeyboardArrowDown>
+    ) => {
+        if (loading) {
+            return (
+                <div style={{ padding: '5px 8px 3px 3px' }}>
+                    <AtomicComponentLoader size={selectedOption?.description ? 30 : 22} />
+                </div>
+            );
+        }
+
+        return (
+            <KeyboardArrowDown
+                {...iconProps}
+                className={`
                 ${styles.arrowIcon}
                 ${isOpen ? styles.arrowIconOpen : ''}
                 ${iconProps.className || ''}
             `}
-        />
-    );
+            />
+        );
+    };
 
     const renderSelectedValue = () => {
         return (
@@ -177,7 +191,7 @@ const CustomSelect = <T extends string = string>({
                 onOpen={() => setIsOpen(true)}
                 onClose={() => setIsOpen(false)}
                 onChange={handleChange}
-                IconComponent={CustomArrowIcon}
+                IconComponent={CustomArrowOrLoadingIcon}
                 renderValue={renderSelectedValue}
                 MenuProps={{
                     PaperProps: { className: styles.menuPaper },

@@ -53,8 +53,9 @@ const addAccessToHouseForSingleUser = async (req, res, next) => {
 
         await addAccessToHouseService([{ userId, accessType }], req.house, req.user);
 
-        return res.status(HTTP_STATUS.CREATED).json({
-            message: 'access created',
+        return sendApiSuccessResponse(res, {
+            statusCode: HTTP_STATUS.CREATED,
+            message: 'access created/updated',
         });
     } catch (error) {
         next(error);
@@ -72,7 +73,8 @@ const addAccessToHouseForMultipleUser = async (req, res, next) => {
 
         await addAccessToHouseService(houseSlug, req.user);
 
-        return res.status(HTTP_STATUS.CREATED).json({
+        return sendApiSuccessResponse(res, {
+            statusCode: HTTP_STATUS.CREATED,
             message: 'access created',
         });
     } catch (error) {
